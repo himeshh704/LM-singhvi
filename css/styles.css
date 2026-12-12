@@ -300,9 +300,9 @@ body.theme-light .film-grain {
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(14, 14, 12, 0.92) 0%,
-    rgba(14, 14, 12, 0.42) 55%,
-    rgba(14, 14, 12, 0.22) 100%
+    rgba(14, 14, 12, 0.94) 0%,
+    rgba(14, 14, 12, 0.62) 48%,
+    rgba(14, 14, 12, 0.34) 100%
   );
 }
 

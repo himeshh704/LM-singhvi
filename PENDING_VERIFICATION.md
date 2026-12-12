@@ -16,15 +16,10 @@ Items listed below are either part of the working client brief awaiting hospital
 ## 3. Historical & Governance Clarification
 - [ ] Clarify the exact founding history of *Dr. L.M. Singhvi Manav Sewa Kendra* and whether Dr. Laxmi Mall Singhvi or his family trust played a direct founding/patronage role.
 
-## 4. Authentic Media & Photography Slots
-Replace the local archival plate files in `assets/images/slots/` once high-resolution, consented photographs are provided by the hospital:
-- [ ] `assets/images/dr-lm-singhvi-portrait.jpg` — Official archival 4:5 portrait of Dr. L.M. Singhvi (with copyright clearance).
-- [ ] `assets/images/slots/slot-01-infrastructure.jpg` — Hospital infrastructure (exterior/reception at Shastri Nagar Circle).
-- [ ] `assets/images/slots/slot-02-dialysis-equipment.jpg` — Verified dialysis equipment and clinical machines.
-- [ ] `assets/images/slots/slot-03-clinical-environment.jpg` — Clinical ward and patient care environment (no unconsented patient faces).
-- [ ] `assets/images/slots/slot-04-medical-staff.jpg` — Medical and nursing staff portrait (with staff consent).
-- [ ] `assets/images/slots/slot-05-community-welfare.jpg` — Community welfare and charitable camp activities.
-- [ ] Confirm replacement of documentary hero & care mood photography with site-specific hospital documentary photography.
+## 4. Authentic Media & Dialysis Unit Photography
+Hospital exterior, lobby, clinical team, staff, and community photographs have been sourced from the official website (`eyehospitaljodhpur.com`), and Dr. L.M. Singhvi's archival portrait is cropped from the official 2006 Government of India PIB photograph on Wikimedia Commons. Once the dedicated dialysis wing supplies site-specific photographs, update the dialysis care plates in Section 02 & Section 05:
+- [ ] Replace `assets/images/care-dialysis-main.jpg`, `care-dialysis-detail-1.jpg`, `care-dialysis-detail-2.jpg`, and `care-barrier-main.jpg` with site-specific, consented hemodialysis unit photographs from the Shastri Nagar facility.
+- [ ] Add a dedicated verified dialysis equipment photograph to `data/content.json` (`gallery[]`) once the dialysis unit equipment is photographed.
 
 ## 5. Contact & Contribution Channels
 - [ ] **Verified WhatsApp Number:** Currently `null` in `data/content.json`. Mobile-only WhatsApp floating button remains hidden until a verified official number is supplied.

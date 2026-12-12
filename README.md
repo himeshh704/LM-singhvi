@@ -22,12 +22,17 @@ dr-lm-singhvi-hospital/
 │   └── content.json            # Structured institutional content & impact metrics database
 ├── assets/
 │   └── images/
-│       ├── hero-healthcare.jpg
+│       ├── hospital-exterior.jpg         # Official exterior photo (eyehospitaljodhpur.com)
+│       ├── hospital-lobby.jpg            # Official reception hall photo (eyehospitaljodhpur.com)
+│       ├── hospital-clinical-ot.jpg      # Official OT clinical team photo (eyehospitaljodhpur.com)
+│       ├── hospital-medical-staff.jpg    # Official medical staff photo (eyehospitaljodhpur.com)
+│       ├── hospital-community-assembly.jpg
+│       ├── hospital-community-event.jpg
+│       ├── hospital-training.jpg
+│       ├── dr-lm-singhvi-portrait.jpg    # 4:5 archival portrait (Wikimedia Commons / PIB 2006)
 │       ├── glyph-care.jpg
 │       ├── glyph-compassion.jpg
-│       ├── care-*.jpg
-│       ├── dr-lm-singhvi-portrait.svg  # Replaceable 4:5 archival portrait slot
-│       └── slots/                      # Replaceable authentic facility photography plates
+│       └── care-*.jpg
 ├── RESEARCH_REPORT.md          # Verified public records & biography sources
 └── PENDING_VERIFICATION.md     # Unverified statistics, WhatsApp, & photo replacement checklist
 ```
@@ -35,4 +40,4 @@ dr-lm-singhvi-hospital/
 ## Content & Verification Workflow
 1. Verified clinical statistics can be entered into `data/content.json` (`impact.metrics[]`, setting `"verified": true` and a numeric `"value"`) and mirrored in `js/content-db.js`. When verified numbers exist, Section 04 automatically displays the editorial count-up grid.
 2. Verified WhatsApp contact can be entered in `contact.whatsappNumber` to automatically activate the mobile-only floating WhatsApp button.
-3. Replaceable local SVG plates in `assets/images/slots/` and `dr-lm-singhvi-portrait.svg` are designed to be swapped directly with consented, authentic hospital photographs.
+3. Hospital exterior, interior, staff, and community photographs are sourced from `eyehospitaljodhpur.com`, and Dr. L.M. Singhvi's archival portrait is sourced from Wikimedia Commons (PIB 2006). Dialysis-specific care frames (`care-*.jpg`) remain ready to swap when site-specific hemodialysis photographs are provided.

@@ -58,42 +58,56 @@
     {
       "id": "infrastructure",
       "category": "Hospital Infrastructure",
-      "caption": "Hospital Infrastructure · Shastri Nagar",
-      "src": "assets/images/slots/slot-01-infrastructure.svg",
-      "verifiedAuthentic": false,
-      "aspectClass": "aspect-[4/5]"
+      "caption": "Reception & Waiting Hall · Shastri Nagar",
+      "src": "assets/images/hospital-lobby.jpg",
+      "verifiedAuthentic": true,
+      "sourceUrl": "https://www.eyehospitaljodhpur.com/img/gallery/hospital5.jpeg",
+      "aspectClass": "aspect-[4/3]"
     },
     {
-      "id": "equipment",
-      "category": "Dialysis Equipment",
-      "caption": "Dialysis Equipment · Clinical Bay",
-      "src": "assets/images/slots/slot-02-dialysis-equipment.svg",
-      "verifiedAuthentic": false,
-      "aspectClass": "aspect-[4/3]"
+      "id": "community-event",
+      "category": "Community Welfare",
+      "caption": "Institutional Recognition Programme",
+      "src": "assets/images/hospital-community-event.jpg",
+      "verifiedAuthentic": true,
+      "sourceUrl": "https://www.eyehospitaljodhpur.com/img/gallery/activity2.jpeg",
+      "aspectClass": "aspect-[3/4]"
     },
     {
       "id": "environment",
       "category": "Clinical Environment",
-      "caption": "Clinical Environment · Patient Care",
-      "src": "assets/images/slots/slot-03-clinical-environment.svg",
-      "verifiedAuthentic": false,
-      "aspectClass": "aspect-[3/4]"
+      "caption": "Surgical & Clinical Team",
+      "src": "assets/images/hospital-clinical-ot.jpg",
+      "verifiedAuthentic": true,
+      "sourceUrl": "https://www.eyehospitaljodhpur.com/img/equipment/WhatsApp%20Image%202024-06-21%20at%202.17.26%20PM.jpeg",
+      "aspectClass": "aspect-[4/3]"
     },
     {
       "id": "staff",
       "category": "Medical Staff",
-      "caption": "Medical Staff · Nursing & Clinical Team",
-      "src": "assets/images/slots/slot-04-medical-staff.svg",
-      "verifiedAuthentic": false,
+      "caption": "Medical Staff & Clinical Instrumentation",
+      "src": "assets/images/hospital-medical-staff.jpg",
+      "verifiedAuthentic": true,
+      "sourceUrl": "https://www.eyehospitaljodhpur.com/img/equipment/WhatsApp%20Image%202025-01-29%20at%202.46.20%20PM.jpeg",
       "aspectClass": "aspect-[4/3]"
     },
     {
       "id": "welfare",
       "category": "Community Welfare",
-      "caption": "Community Welfare · Charitable Outreach",
-      "src": "assets/images/slots/slot-05-community-welfare.svg",
-      "verifiedAuthentic": false,
-      "aspectClass": "aspect-[4/5]"
+      "caption": "Community Welfare Assembly",
+      "src": "assets/images/hospital-community-assembly.jpg",
+      "verifiedAuthentic": true,
+      "sourceUrl": "https://www.eyehospitaljodhpur.com/img/gallery/hospital4.jpeg",
+      "aspectClass": "aspect-[4/3]"
+    },
+    {
+      "id": "training",
+      "category": "Medical Staff",
+      "caption": "Clinical Orientation Workshop",
+      "src": "assets/images/hospital-training.jpg",
+      "verifiedAuthentic": true,
+      "sourceUrl": "https://www.eyehospitaljodhpur.com/img/gallery/activity1.jpeg",
+      "aspectClass": "aspect-[4/3]"
     }
   ],
   "contact": {
