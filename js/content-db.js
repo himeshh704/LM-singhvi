@@ -11,11 +11,11 @@ window.SINGHVI_CONTENT_DB = {
   impact: {
     verified: false,
     metrics: [
-      { id: "patientsTreated", label: "Total Patients Treated", value: null, suffix: "+", prefix: "", verified: false },
+      { id: "dialysisCost", label: "Dialysis Treatment Cost", value: null, suffix: "", prefix: "₹", verified: false },
+      { id: "kidneyPatientsTreated", label: "Kidney Patients Treated", value: null, suffix: "+", prefix: "", verified: false },
       { id: "dialysisSessions", label: "Dialysis Sessions Completed", value: null, suffix: "+", prefix: "", verified: false },
       { id: "eyeSurgeries", label: "Eye Surgeries Performed", value: null, suffix: "+", prefix: "", verified: false },
       { id: "charitablePatients", label: "Patients Receiving Charitable Assistance", value: null, suffix: "+", prefix: "", verified: false },
-      { id: "dialysisCost", label: "Dialysis Treatment Cost", value: null, suffix: "", prefix: "₹", verified: false },
       { id: "freeEyeCamps", label: "Free Eye-Care Camps", value: null, suffix: "+", prefix: "", verified: false }
     ]
   },

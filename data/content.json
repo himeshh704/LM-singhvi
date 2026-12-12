@@ -44,9 +44,18 @@
     "verified": false,
     "metrics": [
       {
-        "id": "patientsTreated",
-        "label": "Total Patients Treated",
-        "scope": "Institution-wide (pending split verification)",
+        "id": "dialysisCost",
+        "label": "Dialysis Treatment Cost",
+        "scope": "Dr. L.M. Singhvi Dialysis Centre (below-cost contribution)",
+        "value": null,
+        "suffix": "",
+        "prefix": "₹",
+        "verified": false
+      },
+      {
+        "id": "kidneyPatientsTreated",
+        "label": "Kidney Patients Treated",
+        "scope": "Dr. L.M. Singhvi Dialysis Centre",
         "value": null,
         "suffix": "+",
         "prefix": "",
@@ -77,15 +86,6 @@
         "value": null,
         "suffix": "+",
         "prefix": "",
-        "verified": false
-      },
-      {
-        "id": "dialysisCost",
-        "label": "Dialysis Treatment Cost",
-        "scope": "Dr. L.M. Singhvi Dialysis Centre",
-        "value": null,
-        "suffix": "",
-        "prefix": "₹",
         "verified": false
       },
       {
