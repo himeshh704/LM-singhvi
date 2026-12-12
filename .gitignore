@@ -1,0 +1,5 @@
+.DS_Store
+Thumbs.db
+*.log
+_preview_check.html
+node_modules/

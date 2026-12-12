@@ -1,0 +1,116 @@
+{
+  "institution": {
+    "name": "Dr. L.M. Singhvi Hospital",
+    "registryName": "Dr. L.M. Singhvi Manav Sewa Kendra",
+    "trust": "Chakshu Chikitsa Sewa Samiti",
+    "city": "Jodhpur, Rajasthan, India",
+    "tagline": "Healthcare with Humanity."
+  },
+  "legacy": {
+    "personName": "Dr. Laxmi Mall Singhvi",
+    "years": "1931 — 2007",
+    "honours": [
+      "Padma Bhushan (1998)",
+      "High Commissioner for India to the UK (1991–1997)",
+      "Advocate General of Rajasthan (1972–1977)",
+      "Member of Parliament, Lok Sabha & Rajya Sabha"
+    ],
+    "foundedBySinghviVerified": false
+  },
+  "impact": {
+    "verified": false,
+    "metrics": [
+      {
+        "id": "patientsTreated",
+        "label": "Total Patients Treated",
+        "value": null,
+        "suffix": "+",
+        "prefix": "",
+        "verified": false
+      },
+      {
+        "id": "dialysisSessions",
+        "label": "Dialysis Sessions Completed",
+        "value": null,
+        "suffix": "+",
+        "prefix": "",
+        "verified": false
+      },
+      {
+        "id": "charitableSessions",
+        "label": "Free & Subsidized Sessions",
+        "value": null,
+        "suffix": "+",
+        "prefix": "",
+        "verified": false
+      },
+      {
+        "id": "sessionCost",
+        "label": "Cost Per Dialysis Session",
+        "value": null,
+        "suffix": "",
+        "prefix": "₹",
+        "verified": false
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "id": "infrastructure",
+      "category": "Hospital Infrastructure",
+      "caption": "Hospital Infrastructure · Shastri Nagar",
+      "src": "assets/images/slots/slot-01-infrastructure.svg",
+      "verifiedAuthentic": false,
+      "aspectClass": "aspect-[4/5]"
+    },
+    {
+      "id": "equipment",
+      "category": "Dialysis Equipment",
+      "caption": "Dialysis Equipment · Clinical Bay",
+      "src": "assets/images/slots/slot-02-dialysis-equipment.svg",
+      "verifiedAuthentic": false,
+      "aspectClass": "aspect-[4/3]"
+    },
+    {
+      "id": "environment",
+      "category": "Clinical Environment",
+      "caption": "Clinical Environment · Patient Care",
+      "src": "assets/images/slots/slot-03-clinical-environment.svg",
+      "verifiedAuthentic": false,
+      "aspectClass": "aspect-[3/4]"
+    },
+    {
+      "id": "staff",
+      "category": "Medical Staff",
+      "caption": "Medical Staff · Nursing & Clinical Team",
+      "src": "assets/images/slots/slot-04-medical-staff.svg",
+      "verifiedAuthentic": false,
+      "aspectClass": "aspect-[4/3]"
+    },
+    {
+      "id": "welfare",
+      "category": "Community Welfare",
+      "caption": "Community Welfare · Charitable Outreach",
+      "src": "assets/images/slots/slot-05-community-welfare.svg",
+      "verifiedAuthentic": false,
+      "aspectClass": "aspect-[4/5]"
+    }
+  ],
+  "contact": {
+    "address": "Near RSEB (Discom) Colony, Sector-H, Shastri Nagar Circle, Jodhpur, Rajasthan – 342003",
+    "phones": [
+      {
+        "display": "+91 291 262 1356",
+        "href": "tel:+912912621356"
+      },
+      {
+        "display": "+91 291 262 5438",
+        "href": "tel:+912912625438"
+      }
+    ],
+    "email": "ccssjod@gmail.com",
+    "whatsappNumber": null,
+    "charitableEnquiryChannel": null,
+    "enquiryEndpoint": null
+  }
+}

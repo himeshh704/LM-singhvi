@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dr. L.M. Singhvi Hospital, Jodhpur, Rajasthan — Compassionate dialysis care, affordable treatment and charitable support." />
+  <title>Dr. L.M. Singhvi Hospital — Jodhpur, Rajasthan</title>
+
+  <!-- Inline SVG Favicon (avoids missing favicon requests) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E0E0C'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23B8860B' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+
+  <!-- Prevent theme flicker & enable progressive reveal before first paint -->
+  <script>
+    (function () {
+      document.documentElement.classList.add('reveal-ready');
+      try {
+        if (localStorage.getItem('lms-hospital-theme') === 'light') {
+          document.documentElement.classList.add('pre-light');
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+              sans: ['"Inter"', 'system-ui', 'sans-serif']
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <!-- Iconify -->
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script>
+
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="antialiased selection:bg-[#B8860B]/30">
+  <script>
+    if (document.documentElement.classList.contains('pre-light')) {
+      document.body.classList.add('theme-light');
+      document.documentElement.classList.remove('pre-light');
+    }
+  </script>
+
+  <!-- Subtle fixed 35mm documentary grain -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Floating Pill Navigation -->
+  <header class="site-header fixed top-4 left-1/2 -translate-x-1/2 z-50 w-max max-w-[calc(100vw-1.25rem)]">
+    <nav
+      aria-label="Primary Navigation"
+      class="floating-nav rounded-full px-2 sm:px-3 py-1.5 flex items-center gap-1 sm:gap-2 overflow-x-auto hide-scrollbar"
+    >
+      <a
+        href="#home"
+        class="nav-brand hidden md:inline-flex items-center px-3 py-1.5 rounded-full font-serif-editorial text-sm tracking-wide whitespace-nowrap"
+        style="color: var(--text-main);"
+      >
+        Dr. L.M. Singhvi
+      </a>
+      <span class="nav-divider hidden md:inline-block h-3.5 w-px" aria-hidden="true"></span>
+
+      <a href="#home" data-section="home" class="nav-link is-active px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs tracking-wide whitespace-nowrap">Home</a>
+      <a href="#legacy" data-section="legacy" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs tracking-wide whitespace-nowrap">Legacy</a>
+      <a href="#care" data-section="care" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs tracking-wide whitespace-nowrap">Care</a>
+      <a href="#impact" data-section="impact" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs tracking-wide whitespace-nowrap">Impact</a>
+      <a href="#contact" data-section="contact" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs tracking-wide whitespace-nowrap">Contact</a>
+
+      <span class="nav-divider h-3.5 w-px mx-0.5 sm:mx-1 shrink-0" aria-hidden="true"></span>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Switch to light editorial mode (F/1.4)"
+        class="aperture-toggle rounded-full px-2.5 sm:px-3 py-1 flex items-center gap-1.5 text-[10px] sm:text-[11px] tracking-[0.12em] uppercase shrink-0 cursor-pointer"
+      >
+        <span id="aperture-value" class="font-medium">F/2.8</span>
+        <span class="theme-mode-extra" aria-hidden="true" style="color: var(--text-muted);">·</span>
+        <span id="theme-mode-label" class="theme-mode-extra" style="color: var(--text-muted);">Dark</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         SECTION ONE — CINEMATIC HERO
+         =================================================================== -->
+    <section id="home" class="hero-outer p-2 sm:p-4 md:p-6">
+      <div class="hero-shell relative w-full rounded-3xl overflow-hidden bg-[#0E0E0C] text-[#F5F1EB] flex flex-col justify-end">
+        <img
+          src="assets/images/hero-healthcare.jpg"
+          alt="Warm dawn light illuminating a quiet hospital corridor as a caregiver walks peacefully in the distance"
+          class="hero-bg-image absolute inset-0 w-full h-full object-cover scale-105"
+          decoding="sync"
+          fetchpriority="high"
+        />
+
+        <!-- Subtle documentary readability scrim -->
+        <div
+          class="hero-scrim absolute inset-0 bg-gradient-to-t from-[#0E0E0C]/90 via-[#0E0E0C]/40 to-[#0E0E0C]/20"
+          aria-hidden="true"
+        ></div>
+
+        <div class="hero-content relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 md:px-16 pb-10 sm:pb-14 md:pb-16">
+          <div class="hero-row flex flex-col md:flex-row md:items-end justify-between gap-8">
+            <div class="max-w-3xl">
+              <p class="caps-tracked text-[#F5F1EB]/75 mb-5" style="color: rgba(245, 241, 235, 0.78); margin-bottom: 1.25rem;">
+                JODHPUR, RAJASTHAN · HEALTHCARE &amp; HUMANITY
+              </p>
+
+              <h1 class="hero-title font-serif-editorial text-4xl sm:text-6xl lg:text-7xl font-light leading-[1.03] tracking-tight text-[#F5F1EB]">
+                Making Quality Healthcare<br />
+                Accessible to <em class="italic font-normal">Everyone.</em>
+              </h1>
+
+              <div class="mt-7 pt-6 border-t border-[#F5F1EB]/20 max-w-xl" style="margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(245, 241, 235, 0.2); max-width: 36rem;">
+                <p class="font-serif-editorial text-xl sm:text-2xl text-[#F5F1EB] mb-1.5" style="margin: 0 0 0.35rem; font-size: 1.45rem;">
+                  Dr. L.M. Singhvi Hospital
+                </p>
+                <p class="text-sm sm:text-base text-[#F5F1EB]/75 leading-relaxed font-light" style="margin: 0; font-size: 0.95rem; line-height: 1.65; color: rgba(245, 241, 235, 0.78); font-weight: 300;">
+                  Compassionate dialysis care, affordable treatment and charitable support for those who need it most.
+                </p>
+              </div>
+            </div>
+
+            <!-- Minimal Scroll Indicator -->
+            <div class="scroll-indicator hidden sm:flex flex-col items-center gap-3 pb-1 shrink-0" aria-hidden="true">
+              <span class="caps-tracked text-[10px] text-[#F5F1EB]/60 [writing-mode:vertical-rl]" style="writing-mode: vertical-rl; font-size: 10px; color: rgba(245, 241, 235, 0.6);">Scroll</span>
+              <div class="scroll-hairline"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION TWO — ABOUT & LEGACY
+         =================================================================== -->
+    <section id="legacy" class="section-pad py-24 sm:py-32 md:py-40 px-6 sm:px-10 md:px-16">
+      <div class="section-container legacy-grid grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Grayscale 4:5 Portrait -->
+        <div class="lg:col-span-5 fade-up">
+          <div class="editorial-photo-wrap portrait-box aspect-[4/5] w-full max-w-md mx-auto lg:mx-0">
+            <img
+              src="assets/images/dr-lm-singhvi-portrait.svg"
+              alt="Archival memorial portrait plate of Dr. Laxmi Mall Singhvi (1931–2007)"
+              loading="lazy"
+              decoding="async"
+              class="grayscale-photo w-full h-full object-cover grayscale"
+            />
+          </div>
+        </div>
+
+        <!-- Editorial Legacy Narrative -->
+        <div class="lg:col-span-7 flex flex-col justify-between fade-up" style="transition-delay: 120ms;">
+          <div>
+            <p class="caps-tracked mb-5" style="color: var(--text-muted); margin-bottom: 1.25rem;">
+              01 — THE LEGACY
+            </p>
+
+            <h2 class="section-heading font-serif-editorial text-4xl sm:text-5xl md:text-6xl font-light leading-[1.06] tracking-tight mb-10" style="margin-bottom: 2.25rem;">
+              A Legacy of Service.<br />
+              <em class="italic font-normal">A Commitment to Humanity.</em>
+            </h2>
+
+            <div class="border-t pt-8 space-y-5 text-base sm:text-lg leading-relaxed font-light max-w-2xl" style="border-top: 1px solid var(--border-color); padding-top: 2rem; color: var(--text-muted); line-height: 1.7; font-weight: 300; max-width: 42rem;">
+              <p style="margin: 0 0 1.15rem;">
+                Dr. Laxmi Mall Singhvi (1931–2007) was a distinguished jurist, diplomat, parliamentarian and Padma Bhushan recipient from Jodhpur. A scholar of constitutional law and India’s High Commissioner to the United Kingdom, he championed human dignity and civic service.
+              </p>
+              <p style="margin: 0;">
+                Bearing his name in Jodhpur, this charitable institution honours his enduring commitment to public welfare.
+              </p>
+            </div>
+          </div>
+
+          <!-- In Memoriam Treatment -->
+          <div class="border-t mt-14 pt-8" style="border-top: 1px solid var(--border-color); margin-top: 3.25rem; padding-top: 2rem;">
+            <p class="font-serif-editorial italic text-xl sm:text-2xl mb-1" style="color: var(--text-muted); margin: 0 0 0.25rem; font-size: 1.35rem;">
+              In Memoriam
+            </p>
+            <p class="font-serif-editorial text-2xl sm:text-3xl font-normal tracking-tight" style="margin: 0; font-size: 1.85rem;">
+              Dr. Laxmi Mall Singhvi
+            </p>
+            <p class="caps-tracked mt-2" style="color: var(--text-muted); margin-top: 0.5rem;">
+              1931 — 2007
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION THREE — OUR PURPOSE (EDITORIAL STATEMENT WITH INLINE GLYPHS)
+         =================================================================== -->
+    <section aria-label="Our Purpose" class="section-pad section-border-y py-20 sm:py-28 md:py-36 px-6 sm:px-10 border-y">
+      <div class="max-w-5xl mx-auto text-center fade-up" style="max-width: 64rem; margin: 0 auto; text-align: center;">
+        <p class="purpose-statement font-serif-editorial text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-light leading-[1.2] tracking-tight">
+          Healthcare should be defined by
+          <span
+            class="img-glyph"
+            style="background-image: url('assets/images/glyph-care.jpg');"
+            aria-hidden="true"
+          ></span>
+          <em class="italic font-normal">humanity,</em> not by a patient’s
+          <span
+            class="img-glyph"
+            style="background-image: url('assets/images/glyph-compassion.jpg');"
+            aria-hidden="true"
+          ></span>
+          ability to pay.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION FOUR — WHAT WE DO
+         =================================================================== -->
+    <section id="care" class="section-pad py-24 sm:py-32 md:py-40 px-6 sm:px-10 md:px-16">
+      <div class="section-container">
+        <div class="max-w-3xl mb-16 sm:mb-24 fade-up" style="max-width: 48rem; margin-bottom: 5rem;">
+          <p class="caps-tracked mb-5" style="color: var(--text-muted); margin-bottom: 1.25rem;">
+            02 — OUR CARE
+          </p>
+          <h2 class="section-heading font-serif-editorial text-4xl sm:text-5xl md:text-6xl font-light leading-[1.06] tracking-tight">
+            Quality Treatment.<br />
+            <em class="italic font-normal">Accessible Care.</em>
+          </h2>
+        </div>
+
+        <!-- Composition One: Affordable Dialysis (Main + 2 Floating Rotated Photos) -->
+        <div class="care-composition care-grid grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-28 sm:mb-36" style="margin-bottom: 8rem;">
+          <div class="care-media care-media-stage lg:col-span-7 relative px-3 sm:px-6 lg:px-0 fade-up">
+            <div class="editorial-photo-wrap aspect-4-3 aspect-[4/3] w-full">
+              <img
+                src="assets/images/care-dialysis-main.jpg"
+                alt="Quiet clinical hemodialysis station bathed in calm morning window light"
+                loading="lazy"
+                decoding="async"
+                class="editorial-photo w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Floating Bottom-Left Photo -->
+            <div
+              data-parallax="0.035"
+              class="floating-frame floating-frame--bl absolute -bottom-4 -left-1 sm:-bottom-6 sm:-left-6 -rotate-6 z-20 w-28 sm:w-40 md:w-44 aspect-[3/4] overflow-hidden"
+            >
+              <img
+                src="assets/images/care-dialysis-detail-1.jpg"
+                alt="Clinical dialysis monitoring gauge and sterile fluid lines"
+                loading="lazy"
+                decoding="async"
+                class="editorial-photo w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Floating Top-Right Photo -->
+            <div
+              data-parallax="-0.035"
+              class="floating-frame floating-frame--tr absolute -top-4 -right-1 sm:-top-6 sm:-right-6 rotate-3 z-20 w-28 sm:w-40 md:w-44 aspect-[3/4] overflow-hidden"
+            >
+              <img
+                src="assets/images/care-dialysis-detail-2.jpg"
+                alt="Physician reviewing patient treatment notes beside window light"
+                loading="lazy"
+                decoding="async"
+                class="editorial-photo w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div class="care-copy lg:col-span-5 lg:pl-8 pt-6 lg:pt-0 fade-up" style="transition-delay: 140ms;">
+            <h3 class="font-serif-editorial text-3xl sm:text-4xl font-normal tracking-tight mb-5" style="margin: 0 0 1.25rem; font-size: 2.1rem; font-weight: 400;">
+              Affordable Dialysis
+            </h3>
+            <div class="border-t pt-5" style="border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
+              <p class="text-base sm:text-lg leading-relaxed font-light" style="color: var(--text-muted); margin: 0; line-height: 1.7; font-weight: 300;">
+                Essential hemodialysis treatment designed to reduce the financial burden of recurring healthcare expenses.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Composition Two: Care Beyond Financial Barriers (Reversed on Desktop) -->
+        <div class="care-composition care-grid care-grid--reversed grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="care-media lg:col-span-7 lg:order-2 fade-up">
+            <div class="editorial-photo-wrap aspect-4-3 aspect-[4/3] w-full">
+              <img
+                src="assets/images/care-barrier-main.jpg"
+                alt="Compassionate medical consultation with a patient family in soft natural light"
+                loading="lazy"
+                decoding="async"
+                class="editorial-photo w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div class="care-copy lg:col-span-5 lg:order-1 lg:pr-8 fade-up" style="transition-delay: 140ms;">
+            <h3 class="font-serif-editorial text-3xl sm:text-4xl font-normal tracking-tight mb-5" style="margin: 0 0 1.25rem; font-size: 2.1rem; font-weight: 400;">
+              Care Beyond Financial Barriers
+            </h3>
+            <div class="border-t pt-5" style="border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
+              <p class="text-base sm:text-lg leading-relaxed font-light" style="color: var(--text-muted); margin: 0; line-height: 1.7; font-weight: 300;">
+                Free and subsidized treatment for eligible patients experiencing financial hardship.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION FIVE — CHARITABLE TREATMENT PROGRAMME
+         =================================================================== -->
+    <section class="section-pad section-border-top py-24 sm:py-32 px-6 sm:px-10 md:px-16 border-t">
+      <div class="section-container">
+        <div class="max-w-3xl mb-16 sm:mb-20 fade-up" style="max-width: 48rem; margin-bottom: 4.5rem;">
+          <p class="caps-tracked mb-5" style="color: var(--text-muted); margin-bottom: 1.25rem;">
+            03 — ACCESSIBLE HEALTHCARE
+          </p>
+          <h2 class="section-heading font-serif-editorial text-4xl sm:text-5xl md:text-6xl font-light leading-[1.06] tracking-tight">
+            Different Circumstances.<br />
+            <em class="italic font-normal">Equal Dignity.</em>
+          </h2>
+        </div>
+
+        <div class="programme-grid grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+          <!-- Panel 1 -->
+          <article
+            class="programme-panel fade-up p-8 sm:p-10 flex flex-col justify-between"
+            style="transition-delay: 0ms"
+          >
+            <div>
+              <span class="caps-tracked block mb-8" style="color: var(--text-muted); display: block; margin-bottom: 2rem;">01</span>
+              <h3 class="font-serif-editorial text-3xl font-normal tracking-tight mb-4" style="margin: 0 0 1rem; font-size: 1.85rem; font-weight: 400;">
+                Affordable Dialysis
+              </h3>
+              <p class="text-sm sm:text-base leading-relaxed font-light" style="color: var(--text-muted); margin: 0; line-height: 1.65; font-weight: 300;">
+                Accessible treatment rates for patients requiring regular dialysis.
+              </p>
+            </div>
+            <div class="border-t mt-10 pt-5" style="border-top: 1px solid var(--border-color); margin-top: 2.5rem; padding-top: 1.25rem;">
+              <span class="caps-tracked" style="color: var(--text-muted);">Regular Care Support</span>
+            </div>
+          </article>
+
+          <!-- Panel 2 (Featured Center Panel) -->
+          <article
+            class="programme-panel programme-panel--featured fade-up relative md:scale-105 z-10 p-8 sm:p-10 flex flex-col justify-between"
+            style="transition-delay: 150ms"
+          >
+            <div>
+              <span
+                class="caps-tracked inline-block px-3 py-1 mb-6 border"
+                style="display: inline-block; padding: 0.3rem 0.75rem; margin-bottom: 1.5rem; border: 1px solid #B8860B; color: #B8860B; font-size: 10px;"
+              >
+                CHARITABLE CARE
+              </span>
+              <h3 class="font-serif-editorial text-3xl font-normal tracking-tight mb-4" style="margin: 0 0 1rem; font-size: 1.85rem; font-weight: 400;">
+                Fully Free Dialysis
+              </h3>
+              <p class="text-sm sm:text-base leading-relaxed font-light" style="color: var(--text-muted); margin: 0; line-height: 1.65; font-weight: 300;">
+                Charitable assistance for eligible patients facing severe financial hardship.
+              </p>
+            </div>
+            <div class="border-t mt-10 pt-5" style="border-top: 1px solid rgba(184, 134, 11, 0.35); margin-top: 2.5rem; padding-top: 1.25rem;">
+              <span class="caps-tracked" style="color: #B8860B;">Full Charitable Waiver</span>
+            </div>
+          </article>
+
+          <!-- Panel 3 -->
+          <article
+            class="programme-panel fade-up p-8 sm:p-10 flex flex-col justify-between"
+            style="transition-delay: 300ms"
+          >
+            <div>
+              <span class="caps-tracked block mb-8" style="color: var(--text-muted); display: block; margin-bottom: 2rem;">03</span>
+              <h3 class="font-serif-editorial text-3xl font-normal tracking-tight mb-4" style="margin: 0 0 1rem; font-size: 1.85rem; font-weight: 400;">
+                Subsidized Dialysis
+              </h3>
+              <p class="text-sm sm:text-base leading-relaxed font-light" style="color: var(--text-muted); margin: 0; line-height: 1.65; font-weight: 300;">
+                Financial support for families able to contribute a portion of their treatment costs.
+              </p>
+            </div>
+            <div class="border-t mt-10 pt-5" style="border-top: 1px solid var(--border-color); margin-top: 2.5rem; padding-top: 1.25rem;">
+              <span class="caps-tracked" style="color: var(--text-muted);">Shared Assistance</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION SIX — SOCIAL IMPACT (DATA-DRIVEN FROM CONTENT DATABASE)
+         =================================================================== -->
+    <section id="impact" class="section-pad section-border-top py-24 sm:py-32 px-6 sm:px-10 md:px-16 border-t">
+      <div class="section-container">
+        <div class="max-w-3xl mb-14 fade-up" style="max-width: 48rem; margin-bottom: 3.5rem;">
+          <p class="caps-tracked mb-5" style="color: var(--text-muted); margin-bottom: 1.25rem;">
+            04 — OUR IMPACT
+          </p>
+          <h2 class="section-heading font-serif-editorial text-4xl sm:text-5xl md:text-6xl font-light leading-[1.06] tracking-tight">
+            Every Number<br />
+            <em class="italic font-normal">Represents a Life.</em>
+          </h2>
+        </div>
+
+        <!-- Populated automatically when verified metrics exist in data/content.json -->
+        <div id="impact-stats-grid" class="impact-grid hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12"></div>
+
+        <!-- Shown cleanly when numerical metrics remain unverified/null -->
+        <div id="impact-qualitative-note" class="border-t pt-8 max-w-2xl fade-up" style="border-top: 1px solid var(--border-color); padding-top: 2rem; max-width: 42rem;">
+          <p class="text-base sm:text-lg leading-relaxed font-light" style="color: var(--text-muted); margin: 0; line-height: 1.7; font-weight: 300;">
+            Every consultation and subsidized care pathway is recorded with institutional accountability to honour the dignity of every family served.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION SEVEN — HOSPITAL PHOTOGRAPHY (REPLACEABLE LOCAL SLOTS)
+         =================================================================== -->
+    <section class="section-pad section-border-top py-24 sm:py-32 px-6 sm:px-10 md:px-16 border-t">
+      <div class="section-container">
+        <div class="max-w-3xl mb-14 sm:mb-18 fade-up" style="max-width: 48rem; margin-bottom: 4rem;">
+          <p class="caps-tracked mb-5" style="color: var(--text-muted); margin-bottom: 1.25rem;">
+            05 — INSIDE OUR HOSPITAL
+          </p>
+          <h2 class="section-heading font-serif-editorial text-4xl sm:text-5xl md:text-6xl font-light leading-[1.06] tracking-tight">
+            A Space Dedicated to Care.
+          </h2>
+        </div>
+
+        <div class="masonry-grid columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
+          <figure class="masonry-tile break-inside-avoid editorial-photo-wrap fade-up" data-slot="infrastructure">
+            <img
+              src="assets/images/slots/slot-01-infrastructure.svg"
+              alt="Hospital infrastructure — replaceable authentic facility photograph slot"
+              loading="lazy"
+              decoding="async"
+              class="editorial-photo w-full h-auto block"
+            />
+          </figure>
+
+          <figure class="masonry-tile break-inside-avoid editorial-photo-wrap fade-up" data-slot="equipment" style="transition-delay: 80ms;">
+            <img
+              src="assets/images/slots/slot-02-dialysis-equipment.svg"
+              alt="Dialysis equipment — replaceable authentic facility photograph slot"
+              loading="lazy"
+              decoding="async"
+              class="editorial-photo w-full h-auto block"
+            />
+          </figure>
+
+          <figure class="masonry-tile break-inside-avoid editorial-photo-wrap fade-up" data-slot="environment" style="transition-delay: 140ms;">
+            <img
+              src="assets/images/slots/slot-03-clinical-environment.svg"
+              alt="Clinical environment — replaceable authentic facility photograph slot"
+              loading="lazy"
+              decoding="async"
+              class="editorial-photo w-full h-auto block"
+            />
+          </figure>
+
+          <figure class="masonry-tile break-inside-avoid editorial-photo-wrap fade-up" data-slot="staff" style="transition-delay: 180ms;">
+            <img
+              src="assets/images/slots/slot-04-medical-staff.svg"
+              alt="Medical staff — replaceable authentic facility photograph slot"
+              loading="lazy"
+              decoding="async"
+              class="editorial-photo w-full h-auto block"
+            />
+          </figure>
+
+          <figure class="masonry-tile break-inside-avoid editorial-photo-wrap fade-up" data-slot="welfare" style="transition-delay: 220ms;">
+            <img
+              src="assets/images/slots/slot-05-community-welfare.svg"
+              alt="Community welfare activities — replaceable authentic facility photograph slot"
+              loading="lazy"
+              decoding="async"
+              class="editorial-photo w-full h-auto block"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION EIGHT — CLOSING STATEMENT & CONTACT (#2C3A2A)
+         =================================================================== -->
+    <section id="contact" class="contact-forest section-pad py-24 sm:py-32 md:py-36 px-6 sm:px-10 md:px-16">
+      <div class="section-container contact-grid grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+        <div class="lg:col-span-6 fade-up">
+          <p class="caps-tracked text-forest-muted mb-5" style="margin-bottom: 1.25rem;">
+            HEALTHCARE · COMPASSION · HUMANITY
+          </p>
+          <h2 class="section-heading font-serif-editorial text-4xl sm:text-5xl md:text-6xl font-light leading-[1.06] tracking-tight mb-7" style="margin-bottom: 1.75rem;">
+            Serving Humanity.<br />
+            <em class="italic font-normal">Restoring Hope.</em>
+          </h2>
+          <p class="text-base sm:text-lg leading-relaxed font-light text-forest-muted max-w-xl" style="margin: 0; line-height: 1.7; font-weight: 300; max-width: 36rem;">
+            Dr. L.M. Singhvi Hospital is committed to making essential healthcare more accessible to patients and families facing financial hardship.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6 fade-up" style="transition-delay: 140ms;">
+          <div class="border-b border-forest pb-5" style="border-bottom: 1px solid rgba(245, 241, 235, 0.16); padding-bottom: 1.25rem; margin-bottom: 1.5rem;">
+            <p class="caps-tracked text-forest-muted mb-2" style="margin: 0 0 0.5rem;">Hospital</p>
+            <p class="font-serif-editorial text-2xl sm:text-3xl font-normal" style="margin: 0; font-size: 1.75rem;">Dr. L.M. Singhvi Hospital</p>
+          </div>
+
+          <div class="border-b border-forest pb-5" style="border-bottom: 1px solid rgba(245, 241, 235, 0.16); padding-bottom: 1.25rem; margin-bottom: 1.5rem;">
+            <p class="caps-tracked text-forest-muted mb-2" style="margin: 0 0 0.5rem;">Address</p>
+            <p class="text-sm sm:text-base font-light leading-relaxed" style="margin: 0; line-height: 1.65;">
+              Near RSEB Colony, Shastri Nagar Circle, Jodhpur, Rajasthan – 342003
+            </p>
+          </div>
+
+          <div class="border-b border-forest pb-5" style="border-bottom: 1px solid rgba(245, 241, 235, 0.16); padding-bottom: 1.25rem; margin-bottom: 1.5rem;">
+            <p class="caps-tracked text-forest-muted mb-2" style="margin: 0 0 0.5rem;">Contact Number</p>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm sm:text-base font-light" style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;">
+              <a href="tel:+912912621356" class="hover:underline underline-offset-4">+91 291 262 1356</a>
+              <a href="tel:+912912625438" class="hover:underline underline-offset-4">+91 291 262 5438</a>
+            </div>
+          </div>
+
+          <div class="border-b border-forest pb-6" style="border-bottom: 1px solid rgba(245, 241, 235, 0.16); padding-bottom: 1.5rem;">
+            <p class="caps-tracked text-forest-muted mb-3" style="margin: 0 0 0.75rem;">Patient Enquiry</p>
+            <a
+              href="mailto:ccssjod@gmail.com?subject=Patient%20Enquiry%20%E2%80%94%20Dr.%20L.M.%20Singhvi%20Hospital"
+              class="inline-flex items-center gap-3 text-base sm:text-lg font-light hover:opacity-85 transition-opacity"
+              style="display: inline-flex; align-items: center; gap: 0.75rem; font-size: 1.05rem;"
+            >
+              <span>ccssjod@gmail.com</span>
+              <iconify-icon icon="ph:arrow-up-right-light" width="18" height="18" aria-hidden="true"></iconify-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       MINIMAL FOOTER
+       =================================================================== -->
+  <footer class="section-border-top border-t py-10 px-6 sm:px-10 md:px-16" style="padding: 2.5rem 1.5rem;">
+    <div class="site-footer-inner max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs" style="color: var(--text-muted); font-size: 0.75rem;">
+      <div>
+        <span class="font-serif-editorial text-base" style="color: var(--text-main); font-size: 1rem;">Dr. L.M. Singhvi Hospital</span>
+        <span style="margin: 0 0.45rem;">·</span>
+        <span>Jodhpur, Rajasthan, India</span>
+        <span style="margin: 0 0.45rem;">·</span>
+        <em class="font-serif-editorial italic text-sm" style="font-size: 0.9rem;">Healthcare with Humanity.</em>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem;">
+        <a href="tel:+912912621356" class="hover:underline underline-offset-4">+91 291 262 1356</a>
+        <span>·</span>
+        <span>&copy; 2026 Dr. L.M. Singhvi Hospital</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile-only WhatsApp Floating Button (Activated strictly if verified whatsappNumber is provided) -->
+  <a
+    id="mobile-whatsapp-btn"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Message hospital on WhatsApp"
+    class="hidden fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full items-center justify-center bg-[#2C3A2A] text-[#F5F1EB] border border-[#F5F1EB]/25 shadow-lg"
+  >
+    <iconify-icon icon="ph:whatsapp-logo-light" width="22" height="22" aria-hidden="true"></iconify-icon>
+  </a>
+
+  <!-- Content Database & Editorial Scripts -->
+  <script src="js/content-db.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
