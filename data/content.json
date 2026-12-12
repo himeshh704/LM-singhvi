@@ -143,11 +143,16 @@
     "adminOffice": { "display": "0291-2620061", "href": "tel:+912912620061" },
     "managingTrustee": { "display": "+91 9829021400", "href": "tel:+919829021400" },
     "dialysisEmail": "lmsmscjod@gmail.com",
-    "eyeHospitalEmail": "ccssjod@gmail.com",
     "eyeHospitalWebsite": "https://www.eyehospitalchandihall.com",
     "eyeHospitalWebsiteDisplay": "eyehospitalchandihall.com",
     "location": "Jodhpur, Rajasthan, India",
-    "addressVerified": "Near RSEB Colony, Shastri Nagar Circle, Jodhpur, Rajasthan – 342003",
+    "addressVerified": "Near RSEB (Discom) Colony, Shastri Nagar Circle, Jodhpur, Rajasthan — 342003",
+    "googleMaps": {
+      "placeId": "ChIJnRDsKiSNQTkRvXvAkhJsgLc",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=26.2610684,73.0087061&destination_place_id=ChIJnRDsKiSNQTkRvXvAkhJsgLc",
+      "placeUrl": "https://www.google.com/maps/search/?api=1&query=26.2610684,73.0087061&query_place_id=ChIJnRDsKiSNQTkRvXvAkhJsgLc",
+      "embedUrl": "https://www.google.com/maps?q=Dr.+L.M.+Singhvi+Manav+Sewa+Kendra,+Near+RSEB+Colony,+Shastri+Nagar+Circle,+Jodhpur,+Rajasthan+342003&z=16&output=embed"
+    },
     "whatsappNumber": null,
     "enquiryEndpoint": null
   },

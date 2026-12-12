@@ -44,6 +44,8 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body class="antialiased selection:bg-[#008577]/20">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <div class="scroll-progress-bar" aria-hidden="true">
     <div class="scroll-progress-fill"></div>
   </div>
@@ -62,7 +64,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <section id="home" class="hero-outer">
       <div class="hero-shell">
         <div class="hero-bg-layer">
@@ -104,7 +106,10 @@
                 <div class="hero-cta-row">
                   <a href="#contact" class="btn-teal-primary">
                     <span>Enquire About Affordable Dialysis</span>
-                    <iconify-icon icon="ph:arrow-right" width="18" height="18" aria-hidden="true"></iconify-icon>
+                    <svg class="btn-icon-nudge" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
                   </a>
                   <a href="tel:+912912620061" class="hero-phone-link">Call 0291-2620061</a>
                 </div>
@@ -123,37 +128,40 @@
     <section id="about" class="section-white section-pad">
       <div class="section-container about-grid">
         <div class="facility-viewer-wrap fade-up">
-          <div id="facility-frame-viewer" class="facility-viewer">
-            <figure class="facility-frame is-active" data-frame="0">
-              <img
-                src="assets/images/hospital-lobby.jpg"
-                alt="Reception and waiting area at Dr. L.M. Singhvi Eye Hospital, Jodhpur"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <figure class="facility-frame" data-frame="1">
-              <img
-                src="assets/images/hospital-clinical-ot.jpg"
-                alt="Ophthalmic surgical specialists inside the modular operation theatre"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <figure class="facility-frame" data-frame="2">
-              <img
-                src="assets/images/hospital-medical-staff.jpg"
-                alt="Clinicians and support staff beside diagnostic instrumentation"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
+          <div>
+            <div id="facility-frame-viewer" class="facility-viewer">
+              <figure class="facility-frame is-active" data-frame="0" data-caption="Reception and waiting hall — Dr. L.M. Singhvi Eye Hospital, Shastri Nagar">
+                <img
+                  src="assets/images/hospital-lobby.jpg"
+                  alt="Reception and waiting area at Dr. L.M. Singhvi Eye Hospital, Jodhpur"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="facility-frame" data-frame="1" data-caption="Surgical specialists inside the modular ophthalmic operation theatre">
+                <img
+                  src="assets/images/hospital-clinical-ot.jpg"
+                  alt="Ophthalmic surgical specialists inside the modular operation theatre"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="facility-frame" data-frame="2" data-caption="Doctors and clinical support team beside diagnostic instrumentation">
+                <img
+                  src="assets/images/hospital-medical-staff.jpg"
+                  alt="Clinicians and support staff beside diagnostic instrumentation"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+            <p id="facility-frame-caption" class="facility-caption">Reception and waiting hall — Dr. L.M. Singhvi Eye Hospital, Shastri Nagar</p>
           </div>
 
           <div class="facility-tab-bar" role="tablist" aria-label="Facility views">
-            <button type="button" class="facility-tab is-active" data-select-frame="0">Reception Hall</button>
-            <button type="button" class="facility-tab" data-select-frame="1">Modular Operation Theatre</button>
-            <button type="button" class="facility-tab" data-select-frame="2">Medical Team</button>
+            <button type="button" role="tab" aria-selected="true" class="facility-tab is-active" data-select-frame="0">Reception Hall</button>
+            <button type="button" role="tab" aria-selected="false" class="facility-tab" data-select-frame="1">Modular Operation Theatre</button>
+            <button type="button" role="tab" aria-selected="false" class="facility-tab" data-select-frame="2">Medical Team</button>
           </div>
         </div>
 
@@ -554,7 +562,10 @@
             class="btn-teal-inline"
           >
             <span>General Donation Enquiry</span>
-            <iconify-icon icon="ph:arrow-up-right-light" width="16" height="16" aria-hidden="true"></iconify-icon>
+            <svg class="btn-icon-nudge" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
           </a>
         </div>
 
@@ -676,7 +687,7 @@
             <p class="caps-tracked contact-label">Institution</p>
             <p class="contact-institution">Dr. L.M. Singhvi Manav Sewa Kendra</p>
             <p class="contact-value" style="margin-top: 0.35rem; color: rgba(255, 255, 255, 0.85);">
-              Jodhpur, Rajasthan, India
+              Near RSEB (Discom) Colony, Shastri Nagar Circle, Jodhpur, Rajasthan — 342003
             </p>
           </div>
 
@@ -698,31 +709,110 @@
               class="contact-email-link"
             >
               <span>lmsmscjod@gmail.com</span>
-              <iconify-icon icon="ph:arrow-up-right-light" width="18" height="18" aria-hidden="true"></iconify-icon>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
             </a>
           </div>
 
           <div class="contact-row" style="border-bottom: 0; padding-bottom: 0;">
-            <p class="caps-tracked contact-label">Eye Hospital</p>
-            <div class="contact-phones">
-              <a
-                href="mailto:ccssjod@gmail.com?subject=Eye%20Hospital%20Enquiry%20%E2%80%94%20Dr.%20L.M.%20Singhvi%20Eye%20Hospital"
-                class="contact-email-link"
-              >
-                <span>ccssjod@gmail.com</span>
-                <iconify-icon icon="ph:arrow-up-right-light" width="18" height="18" aria-hidden="true"></iconify-icon>
-              </a>
-              <a
-                href="https://eyehospitalchandihall.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="contact-email-link"
-              >
-                <span>eyehospitalchandihall.com</span>
-                <iconify-icon icon="ph:arrow-up-right-light" width="18" height="18" aria-hidden="true"></iconify-icon>
-              </a>
+            <p class="caps-tracked contact-label">Eye Hospital Website</p>
+            <a
+              href="https://eyehospitalchandihall.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-email-link"
+            >
+              <span>eyehospitalchandihall.com</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="section-white section-pad section-border-top">
+      <div class="section-container visit-grid">
+        <div class="visit-details-card fade-up">
+          <div>
+            <p class="caps-tracked eyebrow">Location &amp; Directions</p>
+            <h2 class="section-heading">Visit Our Centre</h2>
+            <p class="editorial-copy" style="margin-top: 0.9rem;">
+              Affordable dialysis care, accessible to patients and families in Jodhpur.
+            </p>
+          </div>
+
+          <div class="visit-meta-block">
+            <div>
+              <p class="caps-tracked" style="color: var(--accent); margin: 0 0 0.3rem;">Institution</p>
+              <p class="sub-heading" style="margin: 0; font-size: 1.25rem;">Dr. L.M. Singhvi Manav Sewa Kendra</p>
+            </div>
+
+            <div>
+              <p class="caps-tracked" style="color: var(--text-muted); margin: 0 0 0.3rem;">Verified Address</p>
+              <p class="editorial-copy" style="color: var(--text-main); font-weight: 500;">
+                Near RSEB (Discom) Colony, Shastri Nagar Circle, Jodhpur, Rajasthan — 342003
+              </p>
+            </div>
+
+            <div>
+              <p class="caps-tracked" style="color: var(--text-muted); margin: 0 0 0.3rem;">Administrative Contact</p>
+              <a href="tel:+912912620061" class="awareness-link" style="font-size: 1.0625rem;">0291-2620061</a>
+              <span style="margin: 0 0.5rem; color: var(--border-color);">|</span>
+              <a href="mailto:lmsmscjod@gmail.com" class="awareness-link" style="font-size: 1rem;">lmsmscjod@gmail.com</a>
             </div>
           </div>
+
+          <div class="visit-actions">
+            <a
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=26.2610684,73.0087061&amp;destination_place_id=ChIJnRDsKiSNQTkRvXvAkhJsgLc"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-teal-primary"
+            >
+              <span>Get Directions</span>
+              <svg class="btn-icon-nudge" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+              </svg>
+            </a>
+
+            <a href="tel:+912912620061" class="btn-navy-outline">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>Call Now</span>
+            </a>
+          </div>
+
+          <div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&amp;query=26.2610684,73.0087061&amp;query_place_id=ChIJnRDsKiSNQTkRvXvAkhJsgLc"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="visit-fallback-link"
+            >
+              <span>Open verified location in Google Maps</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="visit-map-wrap fade-up" style="transition-delay: 120ms;">
+          <iframe
+            class="visit-map-iframe"
+            title="Google Maps location for Dr. L.M. Singhvi Manav Sewa Kendra, Near RSEB Colony, Shastri Nagar Circle, Jodhpur"
+            src="https://www.google.com/maps?q=Dr.+L.M.+Singhvi+Manav+Sewa+Kendra,+Near+RSEB+Colony,+Shastri+Nagar+Circle,+Jodhpur,+Rajasthan+342003&amp;z=16&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
         </div>
       </div>
     </section>
@@ -730,20 +820,20 @@
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <div>
+      <div class="footer-left">
         <span class="footer-brand">Dr. L.M. Singhvi Manav Sewa Kendra</span>
-        <span class="footer-sep">·</span>
-        <span>Jodhpur, Rajasthan, India</span>
-        <span class="footer-sep">·</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span>Jodhpur, Rajasthan</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
         <span class="font-devanagari footer-motto-teal" lang="hi">सेवा ही सर्वोपरि</span>
-        <span class="footer-sep">·</span>
-        <span>Service Above All.</span>
       </div>
 
       <div class="footer-meta">
         <a href="tel:+912912620061" class="hover:underline underline-offset-4">0291-2620061</a>
-        <span>·</span>
-        <span>&copy; 2026 Dr. L.M. Singhvi Manav Sewa Kendra</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="mailto:lmsmscjod@gmail.com" class="hover:underline underline-offset-4">lmsmscjod@gmail.com</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span>&copy; 2026</span>
       </div>
     </div>
   </footer>

@@ -309,6 +309,7 @@
   ------------------------------------------------------------------ */
   function initFacilitySwitcher() {
     const viewer = document.getElementById('facility-frame-viewer');
+    const captionEl = document.getElementById('facility-frame-caption');
     if (!viewer) return;
 
     const frames = Array.from(viewer.querySelectorAll('[data-frame]'));
@@ -317,10 +318,19 @@
     function setActive(idx) {
       const nextIdx = ((idx % frames.length) + frames.length) % frames.length;
       frames.forEach((f, i) => {
-        f.classList.toggle('is-active', i === nextIdx);
+        const isCurrent = i === nextIdx;
+        f.classList.toggle('is-active', isCurrent);
+        if (isCurrent && captionEl) {
+          const cap = f.getAttribute('data-caption');
+          if (cap) captionEl.textContent = cap;
+        }
       });
       triggers.forEach((t) => {
-        t.classList.toggle('is-active', Number(t.getAttribute('data-select-frame')) === nextIdx);
+        const active = Number(t.getAttribute('data-select-frame')) === nextIdx;
+        t.classList.toggle('is-active', active);
+        if (t.classList.contains('facility-tab')) {
+          t.setAttribute('aria-selected', String(active));
+        }
       });
     }
 

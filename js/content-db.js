@@ -30,8 +30,9 @@ window.SINGHVI_CONTENT_DB = {
     adminOffice: { display: "0291-2620061", href: "tel:+912912620061" },
     managingTrustee: { display: "+91 9829021400", href: "tel:+919829021400" },
     dialysisEmail: "lmsmscjod@gmail.com",
-    eyeHospitalEmail: "ccssjod@gmail.com",
     eyeHospitalWebsite: "eyehospitalchandihall.com",
+    addressVerified: "Near RSEB (Discom) Colony, Shastri Nagar Circle, Jodhpur, Rajasthan — 342003",
+    googleMapsPlaceId: "ChIJnRDsKiSNQTkRvXvAkhJsgLc",
     whatsappNumber: null
   }
 };
