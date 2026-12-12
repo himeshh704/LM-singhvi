@@ -318,20 +318,7 @@ body.theme-light .icon-moon {
 
 /* Hero */
 .hero-outer {
-  padding: 0.5rem;
-  perspective: 1400px;
-}
-
-@media (min-width: 640px) {
-  .hero-outer {
-    padding: 1rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .hero-outer {
-    padding: 1.5rem;
-  }
+  padding: 0;
 }
 
 .hero-shell {
@@ -340,17 +327,13 @@ body.theme-light .icon-moon {
   height: 100vh;
   height: 100dvh;
   min-height: 580px;
-  border-radius: 1.5rem;
   overflow: hidden;
   background-color: #0E0E0C;
   color: #F5F1EB;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  border: 1px solid var(--border-color);
-  transform-style: preserve-3d;
-  will-change: transform;
-  box-shadow: 0 36px 90px -24px rgba(0, 0, 0, 0.65);
+  border-bottom: 1px solid var(--border-color);
 }
 
 @media (max-width: 767px) {
@@ -362,7 +345,7 @@ body.theme-light .icon-moon {
 
 .hero-bg-layer {
   position: absolute;
-  inset: -4%;
+  inset: -2% 0;
   will-change: transform;
 }
 
@@ -371,9 +354,8 @@ body.theme-light .icon-moon {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transform: scale(1.06);
-  animation: heroSlowZoom 24s ease-in-out infinite alternate;
-  filter: contrast(1.08) saturate(0.74) brightness(0.84);
+  transform: scale(1.03);
+  filter: contrast(1.08) saturate(0.78) brightness(0.86);
 }
 
 .hero-scrim {
@@ -381,9 +363,9 @@ body.theme-light .icon-moon {
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(14, 14, 12, 0.94) 0%,
-    rgba(14, 14, 12, 0.62) 48%,
-    rgba(14, 14, 12, 0.34) 100%
+    rgba(14, 14, 12, 0.92) 0%,
+    rgba(14, 14, 12, 0.56) 46%,
+    rgba(14, 14, 12, 0.22) 100%
   );
 }
 
@@ -579,149 +561,90 @@ body.theme-light .icon-moon {
   transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
 }
 
-/* Section 01 — 3D Interactive Hospital Showcase */
+/* Documentary Plate Viewer (Institution Overview) */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3.5rem;
-  align-items: center;
+  gap: 3rem;
+  align-items: start;
 }
 
 @media (min-width: 1024px) {
   .about-grid {
     grid-template-columns: 6fr 6fr;
-    gap: 4.5rem;
+    gap: 5rem;
   }
 }
 
-.spatial-deck-wrap {
-  position: relative;
-  min-height: 25rem;
+.facility-viewer-wrap {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  perspective: 1500px;
-  padding: 1.5rem 0.5rem;
+  gap: 1rem;
 }
 
-@media (min-width: 640px) {
-  .spatial-deck-wrap {
-    min-height: 32rem;
-    padding: 2rem 1.5rem;
-  }
-}
-
-.orbit-3d-canvas {
-  position: absolute;
-  inset: -8%;
-  width: 116%;
-  height: 116%;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.72;
-}
-
-.spatial-deck {
+.facility-viewer {
   position: relative;
   width: 100%;
-  max-width: 29rem;
   aspect-ratio: 4 / 3;
-  transform-style: preserve-3d;
-  will-change: transform;
-  z-index: 2;
-}
-
-.deck-card {
-  position: absolute;
-  inset: 0;
+  overflow: hidden;
   border: 1px solid var(--border-color);
   background-color: var(--bg-secondary);
-  padding: 0.45rem;
-  box-shadow: 0 32px 70px -24px rgba(0, 0, 0, 0.65);
-  cursor: pointer;
-  transform-style: preserve-3d;
-  transition:
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.65s ease,
-    border-color 0.35s ease,
-    box-shadow 0.45s ease;
 }
 
-body.theme-light .deck-card {
-  box-shadow: 0 28px 60px -24px rgba(26, 26, 26, 0.22);
+.facility-frame {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
 }
 
-.deck-card img {
+.facility-frame.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.facility-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.86) contrast(1.06);
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: contrast(1.05) saturate(0.88);
 }
 
-.deck-card[data-pos="0"] {
-  z-index: 30;
-  opacity: 1;
-  border-color: var(--accent);
-  transform: translate3d(0, 0, 56px) rotateY(0deg) scale(1);
+.facility-frame-figcaption {
+  margin: 0;
+  padding-top: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
-.deck-card[data-pos="0"]:hover img {
-  transform: scale(1.04);
-}
-
-.deck-card[data-pos="1"] {
-  z-index: 20;
-  opacity: 0.86;
-  transform: translate3d(42px, 32px, -36px) rotateY(-11deg) rotateZ(4deg) scale(0.92);
-}
-
-.deck-card[data-pos="2"] {
-  z-index: 10;
-  opacity: 0.68;
-  transform: translate3d(-38px, -26px, -84px) rotateY(11deg) rotateZ(-4deg) scale(0.86);
-}
-
-@media (max-width: 639px) {
-  .deck-card[data-pos="1"] {
-    transform: translate3d(10px, 12px, -18px) rotateZ(2deg) scale(0.94);
-  }
-
-  .deck-card[data-pos="2"] {
-    transform: translate3d(-10px, -10px, -40px) rotateZ(-2deg) scale(0.88);
-  }
-}
-
-.deck-caption-bar {
-  position: relative;
-  z-index: 3;
-  margin-top: 2.25rem;
+.facility-tab-bar {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
+  gap: 0.5rem 1.25rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.85rem;
 }
 
-.deck-pill {
-  padding: 0.4rem 0.85rem;
-  border-radius: 9999px;
+.facility-tab {
+  padding: 0.25rem 0;
   background: transparent;
-  border: 1px solid var(--border-color);
+  border: 0;
+  border-bottom: 1px solid transparent;
   color: var(--text-muted);
   font-family: inherit;
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 11px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  transition: color 0.25s ease, border-color 0.25s ease;
 }
 
-.deck-pill.is-active,
-.deck-pill:hover {
+.facility-tab.is-active,
+.facility-tab:hover {
   color: var(--text-main);
-  border-color: var(--accent);
-  background-color: var(--nav-hover);
+  border-bottom-color: var(--accent);
 }
 
 /* Research Strength List */
@@ -871,11 +794,10 @@ body.theme-light .deck-card {
   overflow: hidden;
   border: 1px solid var(--border-color);
   background-color: var(--bg-secondary);
-  box-shadow: 0 24px 54px -22px rgba(0, 0, 0, 0.55);
 }
 
 body.theme-light .editorial-photo-wrap {
-  box-shadow: 0 20px 44px -20px rgba(26, 26, 26, 0.16);
+  border-color: var(--border-color);
 }
 
 .aspect-4-3 {
@@ -1022,20 +944,88 @@ body.theme-light .programme-panel--featured {
   color: #B8860B;
 }
 
-.contribution-amount {
-  margin: 0 0 1rem;
+/* Dialysis architectural monograph plate (while real interior scan is awaited) */
+.dialysis-monograph {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 20rem;
+}
+
+.monograph-rows {
+  margin: 2rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.monograph-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.92rem;
+}
+
+.monograph-row-key {
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.monograph-row-val {
+  color: var(--text-main);
+  text-align: right;
+  font-weight: 400;
+}
+
+/* Philanthropic Contribution Ledger (replaces SaaS 3-column tier boxes) */
+.contribution-ledger {
+  border-top: 1px solid var(--border-color);
+}
+
+.contribution-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem 2rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border-color);
+  align-items: baseline;
+}
+
+@media (min-width: 768px) {
+  .contribution-row {
+    grid-template-columns: 3.5fr 5.5fr 3fr;
+  }
+}
+
+.contribution-title {
+  margin: 0;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+  font-size: clamp(1.65rem, 2.3vw, 2.15rem);
+  font-weight: 400;
+}
+
+.contribution-amount {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.9rem, 2.8vw, 2.5rem);
   font-weight: 300;
   line-height: 1.05;
   letter-spacing: -0.02em;
   color: var(--text-main);
 }
 
+@media (min-width: 768px) {
+  .contribution-amount {
+    text-align: right;
+  }
+}
+
 .donation-enquiry-row {
-  margin-top: 2.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--border-color);
+  margin-top: 2.25rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -1057,7 +1047,7 @@ body.theme-light .programme-panel--featured {
   padding: 0.65rem 1.25rem;
   border: 1px solid var(--border-color);
   color: var(--text-main);
-  transition: border-color 0.3s ease, background-color 0.3s ease;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .editorial-link-pill:hover {
@@ -1073,133 +1063,61 @@ body.theme-light .programme-panel--featured {
   letter-spacing: 0.02em;
 }
 
-.mission-motto-wrap {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.65rem 1.15rem;
-  margin-bottom: 1.75rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.mission-devanagari {
-  font-size: clamp(1.35rem, 2.5vw, 2rem);
-  font-weight: 500;
-  color: var(--accent);
-}
-
-.mission-subcopy {
-  max-width: 44rem;
-  margin: 1.75rem auto 0;
-}
-
-.principles-grid {
-  margin: 3rem auto 0;
-  max-width: 56rem;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-  border-top: 1px solid var(--border-color);
-  padding-top: 2rem;
-  text-align: left;
-}
-
-@media (min-width: 768px) {
-  .principles-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem;
-  }
-}
-
-.principle-item-title {
-  margin: 0.45rem 0 0;
-  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-size: 1.45rem;
-  font-weight: 400;
-}
-
-/* Section Legacy */
-.legacy-grid {
+.mission-spread {
   display: grid;
   grid-template-columns: 1fr;
   gap: 3rem;
-  align-items: center;
+  align-items: start;
 }
 
 @media (min-width: 1024px) {
-  .legacy-grid {
-    grid-template-columns: 5fr 7fr;
+  .mission-spread {
+    grid-template-columns: 7fr 5fr;
     gap: 5rem;
   }
 }
 
-.portrait-box {
-  aspect-ratio: 4 / 5;
-  width: 100%;
-  max-width: 28rem;
-  margin: 0 auto;
-  overflow: hidden;
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-secondary);
-  padding: 0.45rem;
-  box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.6);
+.mission-motto-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.65rem 1rem;
+  margin-bottom: 1.5rem;
 }
 
-body.theme-light .portrait-box {
-  box-shadow: 0 24px 50px -22px rgba(26, 26, 26, 0.16);
+.mission-devanagari {
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  font-weight: 500;
+  color: var(--accent);
 }
 
-.portrait-inner {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+.mission-statement {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-weight: 300;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.1rem, 4.1vw, 3.65rem);
 }
 
-.grayscale-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  filter: grayscale(100%) contrast(1.06);
-  transition: transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.portrait-box:hover .grayscale-photo {
-  transform: scale(1.03);
-}
-
-.legacy-copy-stack {
-  display: grid;
-  gap: 1.15rem;
-  margin-top: 1.75rem;
-}
-
-.memoriam-block {
-  margin-top: 2.75rem;
-  padding-top: 1.75rem;
+.principles-list {
   border-top: 1px solid var(--border-color);
 }
 
-.memoriam-label {
-  margin: 0 0 0.35rem;
-  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-size: 1.1rem;
-  color: var(--text-muted);
+.principle-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--border-color);
 }
 
-.memoriam-name {
-  margin: 0 0 0.25rem;
+.principle-item-title {
+  margin: 0;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   font-size: 1.55rem;
   font-weight: 400;
-}
-
-.memoriam-years {
-  margin: 0;
-  color: var(--text-muted);
 }
 
 /* Healthcare Centre Accordions & Labels */
@@ -1289,74 +1207,74 @@ body.theme-light .portrait-box {
   font-weight: 300;
 }
 
-/* Trust Management (text-only editorial grid) */
-.trust-leadership-grid {
+/* Trust Management (print-style architectural register, zero SaaS cards) */
+.trust-register {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-bottom: 2.5rem;
+  gap: 3rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 2.5rem;
 }
 
-@media (min-width: 768px) {
-  .trust-leadership-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
+@media (min-width: 1024px) {
+  .trust-register {
+    grid-template-columns: 5fr 7fr;
+    gap: 4.5rem;
   }
 }
 
-.trust-leader-card {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-top: 2px solid var(--accent);
-  padding: 2.25rem;
+.trust-leadership-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.trust-leader-entry {
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .trust-leader-name {
-  margin: 0.75rem 0 0;
+  margin: 0.55rem 0 0;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  font-size: clamp(1.85rem, 2.7vw, 2.45rem);
   font-weight: 400;
   line-height: 1.12;
 }
 
-.trust-members-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem 2.5rem;
-  padding-top: 2rem;
+.trust-members-col {
   border-top: 1px solid var(--border-color);
 }
 
-@media (min-width: 640px) {
-  .trust-members-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (min-width: 1024px) {
-  .trust-members-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .trust-members-col {
+    border-top: 0;
+    border-left: 1px solid var(--border-color);
+    padding-left: 3.5rem;
   }
 }
 
-.trust-member-item {
-  padding-bottom: 1.15rem;
+.trust-member-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
   border-bottom: 1px solid var(--border-color);
 }
 
 .trust-member-name {
-  margin: 0.35rem 0 0;
+  margin: 0;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 400;
 }
 
 /* Banking expandable panel (stays hidden until trust verification) */
 .banking-panel {
   margin-top: 2rem;
-  background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  padding: 1.5rem 2rem;
+  padding: 1.25rem 1.75rem;
 }
 
 .banking-grid {
@@ -1390,7 +1308,7 @@ body.theme-light .portrait-box {
   color: var(--accent);
 }
 
-/* Impact */
+/* Impact (flat hairline ledger) */
 .impact-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1411,53 +1329,49 @@ body.theme-light .portrait-box {
 }
 
 .impact-note {
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--border-color);
+  padding-top: 0;
 }
 
 .impact-ledger {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 @media (min-width: 640px) {
   .impact-ledger {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
   }
 }
 
 @media (min-width: 1024px) {
   .impact-ledger {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2rem;
+    gap: 2.5rem;
   }
 }
 
 .impact-pillar {
-  padding: 1.75rem;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-top: 2px solid var(--accent);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 13.5rem;
+  gap: 1.25rem;
 }
 
 .impact-pillar-title {
-  margin: 0.75rem 0 0.65rem;
+  margin: 0.65rem 0 0;
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.65rem, 2.2vw, 2.1rem);
+  font-size: clamp(1.55rem, 2vw, 1.95rem);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 /* Hospital photography masonry */
 .masonry-grid {
   column-count: 1;
-  column-gap: 1.15rem;
+  column-gap: 1.25rem;
 }
 
 @media (min-width: 768px) {
@@ -1474,10 +1388,8 @@ body.theme-light .portrait-box {
 
 .masonry-tile {
   position: relative;
-  margin: 0 0 1.15rem;
+  margin: 0 0 1.25rem;
   break-inside: avoid;
-  padding: 0.4rem;
-  background-color: var(--bg-secondary);
 }
 
 .masonry-tile img {
