@@ -8,8 +8,6 @@
   --forest: #2C3A2A;
   --nav-bg: rgba(14, 14, 12, 0.74);
   --nav-hover: rgba(245, 241, 235, 0.09);
-  --gold-glow: rgba(184, 134, 11, 0.22);
-  --spotlight-color: rgba(245, 241, 235, 0.1);
 }
 
 body.theme-light {
@@ -20,8 +18,6 @@ body.theme-light {
   --border-color: rgba(26, 26, 26, 0.13);
   --nav-bg: rgba(245, 241, 235, 0.84);
   --nav-hover: rgba(26, 26, 26, 0.07);
-  --gold-glow: rgba(184, 134, 11, 0.14);
-  --spotlight-color: rgba(184, 134, 11, 0.12);
 }
 
 *,
@@ -80,17 +76,6 @@ footer {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* WebGL atmospheric canvas layer */
-.webgl-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-  display: block;
 }
 
 .film-grain {
@@ -186,7 +171,8 @@ body.theme-light .film-grain {
   width: 100%;
   transform-origin: left center;
   transform: scaleX(0);
-  background: linear-gradient(90deg, rgba(184, 134, 11, 0.4), #B8860B);
+  background-color: var(--text-main);
+  opacity: 0.45;
 }
 
 /* Floating pill navigation */
@@ -389,14 +375,12 @@ body.theme-light .icon-moon {
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 22% 76%, rgba(184, 134, 11, 0.14) 0%, transparent 52%),
-    linear-gradient(
-      to top,
-      rgba(14, 14, 12, 0.95) 0%,
-      rgba(14, 14, 12, 0.64) 48%,
-      rgba(14, 14, 12, 0.36) 100%
-    );
+  background: linear-gradient(
+    to top,
+    rgba(14, 14, 12, 0.94) 0%,
+    rgba(14, 14, 12, 0.62) 48%,
+    rgba(14, 14, 12, 0.34) 100%
+  );
 }
 
 .hero-content {
@@ -589,25 +573,6 @@ body.theme-light .icon-moon {
   transform-style: preserve-3d;
   will-change: transform;
   transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
-}
-
-.tilt-3d-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    460px circle at var(--mx, 50%) var(--my, 50%),
-    var(--spotlight-color),
-    transparent 65%
-  );
-  transition: opacity 0.4s ease;
-  z-index: 30;
-}
-
-.tilt-3d-card:hover::after {
-  opacity: 1;
 }
 
 /* Section 01 — 3D Interactive Hospital Showcase */
@@ -1013,7 +978,11 @@ body.theme-light .floating-frame {
   position: relative;
   z-index: 10;
   border-color: #B8860B;
-  box-shadow: 0 28px 70px -18px var(--gold-glow);
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.45);
+}
+
+body.theme-light .programme-panel--featured {
+  box-shadow: 0 20px 44px -22px rgba(26, 26, 26, 0.14);
 }
 
 @media (min-width: 768px) {

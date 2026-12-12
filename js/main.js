@@ -13,168 +13,6 @@
   const lerp = (a, b, t) => a + (b - a) * t;
 
   /* ------------------------------------------------------------------
-     Bespoke GLSL atmospheric shader backdrop
-     Renders subtle drifting warm light caustics synchronized to theme,
-     pointer position, and scroll velocity.
-  ------------------------------------------------------------------ */
-  function createWebGLBackdrop() {
-    const canvas = document.getElementById('ambient-webgl');
-    if (!canvas || reducedMotion) return null;
-
-    const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
-    if (!gl) return null;
-
-    const vertSrc = `
-      attribute vec2 a_pos;
-      void main() {
-        gl_Position = vec4(a_pos, 0.0, 1.0);
-      }
-    `;
-
-    const fragSrc = `
-      precision mediump float;
-      uniform vec2 u_res;
-      uniform float u_time;
-      uniform vec2 u_mouse;
-      uniform float u_scroll;
-      uniform float u_theme;
-
-      float hash(vec2 p) {
-        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
-      }
-
-      float noise(vec2 p) {
-        vec2 i = floor(p);
-        vec2 f = fract(p);
-        vec2 u = f * f * (3.0 - 2.0 * f);
-        return mix(
-          mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
-          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
-          u.y
-        );
-      }
-
-      float fbm(vec2 p) {
-        float val = 0.0;
-        float amp = 0.5;
-        for (int i = 0; i < 3; i++) {
-          val += amp * noise(p);
-          p = p * 2.03 + vec2(13.1, 7.7);
-          amp *= 0.5;
-        }
-        return val;
-      }
-
-      void main() {
-        vec2 uv = gl_FragCoord.xy / u_res;
-        vec2 aspect = vec2(u_res.x / max(u_res.y, 1.0), 1.0);
-        vec2 p = (uv - 0.5) * aspect;
-
-        float drift = u_time * 0.055;
-        float fieldA = fbm(p * 1.45 + vec2(drift, -drift * 0.7 + u_scroll * 0.45));
-        float fieldB = fbm(p * 2.1 - vec2(drift * 0.6, fieldA) + u_mouse * 0.18);
-        float caustic = smoothstep(0.28, 0.88, fieldA * 0.55 + fieldB * 0.55);
-
-        float pointerGlow = exp(-length((uv - u_mouse) * aspect) * 2.6);
-
-        // Dark documentary palette (#0E0E0C base with subtle forest & bronze warmth)
-        vec3 darkBase = vec3(0.055, 0.055, 0.047);
-        vec3 darkForest = vec3(0.115, 0.145, 0.11);
-        vec3 darkGold = vec3(0.42, 0.30, 0.08);
-        vec3 darkCol = mix(darkBase, darkForest, caustic * 0.45);
-        darkCol += darkGold * (caustic * 0.12 + pointerGlow * 0.09);
-
-        // Light editorial parchment palette (#F5F1EB base with subtle warm stone depth)
-        vec3 lightBase = vec3(0.965, 0.949, 0.925);
-        vec3 lightStone = vec3(0.925, 0.906, 0.875);
-        vec3 lightGold = vec3(0.74, 0.56, 0.12);
-        vec3 lightCol = mix(lightBase, lightStone, caustic * 0.42);
-        lightCol = mix(lightCol, lightGold, pointerGlow * 0.04);
-
-        vec3 col = mix(darkCol, lightCol, u_theme);
-        gl_FragColor = vec4(col, 1.0);
-      }
-    `;
-
-    function compile(type, src) {
-      const sh = gl.createShader(type);
-      gl.shaderSource(sh, src);
-      gl.compileShader(sh);
-      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-        gl.deleteShader(sh);
-        return null;
-      }
-      return sh;
-    }
-
-    const vs = compile(gl.VERTEX_SHADER, vertSrc);
-    const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
-    if (!vs || !fs) return null;
-
-    const prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
-
-    gl.useProgram(prog);
-
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(
-      gl.ARRAY_BUFFER,
-      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-      gl.STATIC_DRAW
-    );
-
-    const posLoc = gl.getAttribLocation(prog, 'a_pos');
-    gl.enableVertexAttribArray(posLoc);
-    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
-
-    const loc = {
-      res: gl.getUniformLocation(prog, 'u_res'),
-      time: gl.getUniformLocation(prog, 'u_time'),
-      mouse: gl.getUniformLocation(prog, 'u_mouse'),
-      scroll: gl.getUniformLocation(prog, 'u_scroll'),
-      theme: gl.getUniformLocation(prog, 'u_theme')
-    };
-
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const w = Math.max(1, Math.floor(window.innerWidth * dpr));
-      const h = Math.max(1, Math.floor(window.innerHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-        gl.viewport(0, 0, w, h);
-      }
-    }
-
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
-    let themeTarget = document.body.classList.contains('theme-light') ? 1 : 0;
-    let themeCurrent = themeTarget;
-
-    return {
-      setTheme(isLight) {
-        themeTarget = isLight ? 1 : 0;
-      },
-      render(timeSec, mouseNormX, mouseNormY, scrollNorm) {
-        themeCurrent = lerp(themeCurrent, themeTarget, 0.35);
-        if (Math.abs(themeCurrent - themeTarget) < 0.004) themeCurrent = themeTarget;
-        gl.uniform2f(loc.res, canvas.width, canvas.height);
-        gl.uniform1f(loc.time, timeSec);
-        gl.uniform2f(loc.mouse, mouseNormX + 0.5, 0.5 - mouseNormY);
-        gl.uniform1f(loc.scroll, scrollNorm);
-        gl.uniform1f(loc.theme, themeCurrent);
-        gl.drawArrays(gl.TRIANGLES, 0, 6);
-        return Math.abs(themeCurrent - themeTarget) > 0.002;
-      }
-    };
-  }
-
-  /* ------------------------------------------------------------------
      Theme switcher (icon-only Moon/Sun with localStorage persistence)
   ------------------------------------------------------------------ */
   function initTheme(onThemeChange) {
@@ -332,9 +170,9 @@
   }
 
   /* ------------------------------------------------------------------
-     Demand-settled 3D parallax & WebGL loop (sleeps when settled)
+     Demand-settled 3D parallax & scroll loop (sleeps cleanly at rest)
   ------------------------------------------------------------------ */
-  function initMotionDirector(webgl) {
+  function initMotionDirector() {
     const progressFill = document.querySelector('.scroll-progress-fill');
     const heroShell = document.querySelector('.hero-shell');
     const heroBgLayer = document.querySelector('.hero-bg-layer');
@@ -378,7 +216,7 @@
       { passive: true }
     );
 
-    function tick(now) {
+    function tick() {
       rafId = null;
       const vh = window.innerHeight || 900;
       const docHeight = Math.max(1, document.documentElement.scrollHeight - vh);
@@ -438,18 +276,11 @@
         }
       }
 
-      const themeAnimating = webgl
-        ? webgl.render(now * 0.001, currentMX, currentMY, scrollNorm)
-        : false;
-
       const unsettled =
         Math.abs(targetScroll - currentScroll) > 0.25 ||
         Math.abs(targetMX - currentMX) > 0.001 ||
-        Math.abs(targetMY - currentMY) > 0.001 ||
-        themeAnimating ||
-        Boolean(webgl);
+        Math.abs(targetMY - currentMY) > 0.001;
 
-      // Keep subtle WebGL ambient drift alive only while tab is visible
       if (unsettled && !document.hidden) {
         rafId = requestAnimationFrame(tick);
       }
@@ -715,12 +546,12 @@
           const scrollBias = (window.scrollY || 0) * 0.0018;
           angle += 0.0055;
 
-          const goldLine = isLight ? 'rgba(184, 134, 11, 0.58)' : 'rgba(184, 134, 11, 0.52)';
-          const neutralLine = isLight ? 'rgba(26, 26, 26, 0.24)' : 'rgba(245, 241, 235, 0.22)';
+          const primaryLine = isLight ? 'rgba(26, 26, 26, 0.22)' : 'rgba(245, 241, 235, 0.2)';
+          const secondaryLine = isLight ? 'rgba(26, 26, 26, 0.11)' : 'rgba(245, 241, 235, 0.1)';
 
-          drawRing(r, 0.95 + Math.sin(angle * 0.7) * 0.18, angle + scrollBias, angle * 0.4, goldLine, 1.65);
-          drawRing(r * 0.84, -0.75 + Math.cos(angle * 0.6) * 0.2, -angle * 0.8 + scrollBias, -angle * 0.3, neutralLine, 1.2);
-          drawRing(r * 1.14, 1.25, angle * 0.45 - scrollBias, angle * 0.2, neutralLine, 1.0);
+          drawRing(r, 0.95 + Math.sin(angle * 0.7) * 0.18, angle + scrollBias, angle * 0.4, primaryLine, 1.4);
+          drawRing(r * 0.84, -0.75 + Math.cos(angle * 0.6) * 0.2, -angle * 0.8 + scrollBias, -angle * 0.3, secondaryLine, 1.1);
+          drawRing(r * 1.14, 1.25, angle * 0.45 - scrollBias, angle * 0.2, secondaryLine, 0.9);
 
           raf = requestAnimationFrame(renderOrbit);
         }
@@ -745,12 +576,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    const webgl = createWebGLBackdrop();
-    const director = initMotionDirector(webgl);
-    initTheme((isLight) => {
-      webgl?.setTheme(isLight);
-      director?.wake();
-    });
+    const director = initMotionDirector();
+    initTheme(() => director?.wake());
     loadContentDatabase();
     initNavigationAndReveals();
     initSpatialShowcase();
