@@ -1,22 +1,15 @@
-/* ==========================================================================
-   Dr. L.M. Singhvi Hospital — 3D Spatial Editorial Design System
-   Inspired by Monte Filmes + 21st.dev 3D Parallax & Depth Motion
-   ========================================================================== */
-
 :root {
   --bg-main: #0E0E0C;
   --bg-secondary: #161614;
   --text-main: #F5F1EB;
   --text-muted: rgba(245, 241, 235, 0.64);
-  --border-color: rgba(245, 241, 235, 0.14);
+  --border-color: rgba(245, 241, 235, 0.13);
   --accent: #B8860B;
   --forest: #2C3A2A;
-  --nav-bg: rgba(14, 14, 12, 0.76);
+  --nav-bg: rgba(14, 14, 12, 0.74);
   --nav-hover: rgba(245, 241, 235, 0.09);
-  --surface-elevated: rgba(24, 24, 21, 0.92);
   --gold-glow: rgba(184, 134, 11, 0.22);
-  --ambient-aura: rgba(184, 134, 11, 0.075);
-  --spotlight-color: rgba(245, 241, 235, 0.11);
+  --spotlight-color: rgba(245, 241, 235, 0.1);
 }
 
 body.theme-light {
@@ -24,21 +17,20 @@ body.theme-light {
   --bg-secondary: #EBE6DF;
   --text-main: #1A1A1A;
   --text-muted: rgba(26, 26, 26, 0.64);
-  --border-color: rgba(26, 26, 26, 0.14);
+  --border-color: rgba(26, 26, 26, 0.13);
   --nav-bg: rgba(245, 241, 235, 0.84);
   --nav-hover: rgba(26, 26, 26, 0.07);
-  --surface-elevated: rgba(235, 230, 223, 0.95);
-  --gold-glow: rgba(184, 134, 11, 0.15);
-  --ambient-aura: rgba(184, 134, 11, 0.06);
+  --gold-glow: rgba(184, 134, 11, 0.14);
   --spotlight-color: rgba(184, 134, 11, 0.12);
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg-main);
   color: var(--text-main);
   overflow-x: clip;
@@ -65,6 +57,15 @@ a {
   text-decoration: none;
 }
 
+main,
+section,
+footer {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 .hidden {
   display: none !important;
 }
@@ -81,13 +82,33 @@ a {
   border: 0;
 }
 
-/* Typography Utilities */
-.font-serif-editorial {
-  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+/* WebGL atmospheric canvas layer */
+.webgl-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
 }
 
-.font-sans-editorial {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+body.theme-light .film-grain {
+  opacity: 0.02;
+}
+
+/* Typography */
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 }
 
 .caps-tracked {
@@ -104,7 +125,42 @@ a {
   }
 }
 
-/* Scrollbar hiding for horizontal strips */
+.eyebrow {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+}
+
+.section-heading {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.2rem, 4.4vw, 3.75rem);
+}
+
+.sub-heading {
+  margin: 0 0 1.25rem;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.editorial-copy {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.72;
+  font-weight: 300;
+}
+
+@media (min-width: 640px) {
+  .editorial-copy {
+    font-size: 1.075rem;
+  }
+}
+
 .hide-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -114,7 +170,7 @@ a {
   display: none;
 }
 
-/* Top Scroll Depth Progress Hairline */
+/* Scroll progress hairline */
 .scroll-progress-bar {
   position: fixed;
   top: 0;
@@ -123,7 +179,6 @@ a {
   height: 2px;
   z-index: 60;
   pointer-events: none;
-  background: transparent;
 }
 
 .scroll-progress-fill {
@@ -131,24 +186,10 @@ a {
   width: 100%;
   transform-origin: left center;
   transform: scaleX(0);
-  background: linear-gradient(90deg, rgba(184, 134, 11, 0.45), #B8860B);
+  background: linear-gradient(90deg, rgba(184, 134, 11, 0.4), #B8860B);
 }
 
-/* Subtle fixed documentary film-grain texture (GPU safe) */
-.film-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-}
-
-body.theme-light .film-grain {
-  opacity: 0.025;
-}
-
-/* Floating Pill Navigation */
+/* Floating pill navigation */
 .site-header {
   position: fixed;
   top: 1rem;
@@ -168,10 +209,10 @@ body.theme-light .film-grain {
   border-radius: 9999px;
   background-color: var(--nav-bg);
   border: 1px solid var(--border-color);
-  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
 @media (min-width: 640px) {
@@ -188,6 +229,7 @@ body.theme-light .film-grain {
   border-radius: 9999px;
   white-space: nowrap;
   font-size: 0.9375rem;
+  color: var(--text-main);
 }
 
 @media (min-width: 768px) {
@@ -200,6 +242,7 @@ body.theme-light .film-grain {
   display: inline-block;
   width: 1px;
   height: 0.875rem;
+  margin: 0 0.25rem;
   background-color: var(--border-color);
   flex-shrink: 0;
 }
@@ -229,7 +272,6 @@ body.theme-light .film-grain {
   background-color: var(--nav-hover);
 }
 
-/* Pure Icon Theme Toggle (Dark Moon <-> Brightness Sun) */
 .theme-icon-toggle {
   position: relative;
   display: inline-flex;
@@ -264,7 +306,6 @@ body.theme-light .film-grain {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 
-/* Dark theme active -> show Sun icon (click to brighten to Light mode) or Moon/Sun state */
 .icon-sun {
   opacity: 0;
   transform: rotate(-90deg) scale(0.6);
@@ -285,9 +326,7 @@ body.theme-light .icon-moon {
   transform: rotate(90deg) scale(0.6);
 }
 
-/* ==========================================================================
-   SECTION 1 — CINEMATIC 3D PARALLAX HERO
-   ========================================================================== */
+/* Hero */
 .hero-outer {
   padding: 0.5rem;
   perspective: 1400px;
@@ -335,7 +374,6 @@ body.theme-light .icon-moon {
   position: absolute;
   inset: -4%;
   will-change: transform;
-  transform-style: preserve-3d;
 }
 
 .hero-bg-image {
@@ -368,7 +406,7 @@ body.theme-light .icon-moon {
   max-width: 80rem;
   margin: 0 auto;
   padding: 0 1.5rem 2.75rem;
-  will-change: transform;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 640px) {
@@ -397,6 +435,15 @@ body.theme-light .icon-moon {
   }
 }
 
+.hero-copy-col {
+  max-width: 48rem;
+}
+
+.hero-kicker {
+  margin: 0 0 1.25rem;
+  color: rgba(245, 241, 235, 0.78);
+}
+
 .hero-title {
   margin: 0;
   font-weight: 300;
@@ -405,6 +452,27 @@ body.theme-light .icon-moon {
   font-size: clamp(2rem, 7.6vw, 4.75rem);
   color: #F5F1EB;
   text-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.hero-subblock {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(245, 241, 235, 0.22);
+  max-width: 36rem;
+}
+
+.hero-hospital-name {
+  margin: 0 0 0.35rem;
+  font-size: 1.4rem;
+  color: #F5F1EB;
+}
+
+.hero-subcopy {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: rgba(245, 241, 235, 0.78);
+  font-weight: 300;
 }
 
 @keyframes heroSlowZoom {
@@ -416,7 +484,6 @@ body.theme-light .icon-moon {
   }
 }
 
-/* Hero scroll indicator hairline animation */
 .scroll-indicator {
   display: none;
   flex-direction: column;
@@ -430,6 +497,12 @@ body.theme-light .icon-moon {
   .scroll-indicator {
     display: flex;
   }
+}
+
+.scroll-label {
+  writing-mode: vertical-rl;
+  font-size: 10px;
+  color: rgba(245, 241, 235, 0.62);
 }
 
 .scroll-hairline {
@@ -465,11 +538,8 @@ body.theme-light .icon-moon {
   }
 }
 
-/* ==========================================================================
-   SHARED EDITORIAL LAYOUT & AMBIENT DEPTH
-   ========================================================================== */
+/* Section rhythm & containers */
 .section-pad {
-  position: relative;
   padding: 5.5rem 1.5rem;
 }
 
@@ -486,18 +556,13 @@ body.theme-light .icon-moon {
 }
 
 .section-container {
-  position: relative;
-  z-index: 2;
   max-width: 80rem;
   margin: 0 auto;
 }
 
-.section-heading {
-  margin: 0;
-  font-weight: 300;
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-  font-size: clamp(2.2rem, 4.4vw, 3.75rem);
+.section-header-block {
+  max-width: 48rem;
+  margin-bottom: 4.25rem;
 }
 
 .section-border-top {
@@ -509,23 +574,12 @@ body.theme-light .icon-moon {
   border-bottom: 1px solid var(--border-color);
 }
 
-/* Ambient Subtle Atmospheric Depth Glow (Not loud neon) */
-.ambient-halo {
-  position: relative;
+.rule-top {
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.5rem;
 }
 
-.ambient-halo::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at 72% 38%, var(--ambient-aura) 0%, transparent 56%);
-  z-index: 0;
-}
-
-/* ==========================================================================
-   21st.dev-INSPIRED 3D TILT & SPECULAR SPOTLIGHT CARDS
-   ========================================================================== */
+/* 3D tilt & pointer specular refraction */
 .tilt-3d-stage {
   perspective: 1100px;
 }
@@ -537,7 +591,6 @@ body.theme-light .icon-moon {
   transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
 }
 
-/* Dynamic radial light sheen tracked to pointer (--mx, --my) */
 .tilt-3d-card::after {
   content: '';
   position: absolute;
@@ -545,7 +598,7 @@ body.theme-light .icon-moon {
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
-    480px circle at var(--mx, 50%) var(--my, 50%),
+    460px circle at var(--mx, 50%) var(--my, 50%),
     var(--spotlight-color),
     transparent 65%
   );
@@ -557,15 +610,7 @@ body.theme-light .icon-moon {
   opacity: 1;
 }
 
-.depth-z-mid {
-  transform: translateZ(24px);
-}
-
-.depth-z-front {
-  transform: translateZ(52px);
-}
-
-/* Legacy Grid */
+/* Legacy section */
 .legacy-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -576,7 +621,7 @@ body.theme-light .icon-moon {
 @media (min-width: 1024px) {
   .legacy-grid {
     grid-template-columns: 5fr 7fr;
-    gap: 4rem;
+    gap: 4.5rem;
   }
 }
 
@@ -584,10 +629,17 @@ body.theme-light .icon-moon {
   aspect-ratio: 4 / 5;
   width: 100%;
   max-width: 28rem;
+  margin: 0 auto;
   padding: 0.5rem;
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
   box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.55);
+}
+
+@media (min-width: 1024px) {
+  .portrait-box {
+    margin: 0;
+  }
 }
 
 .portrait-inner {
@@ -610,7 +662,46 @@ body.theme-light .icon-moon {
   transform: scale(1.04);
 }
 
-/* Inline Photographic Glyphs (Section 3) */
+.legacy-bio {
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+  max-width: 42rem;
+}
+
+.legacy-bio p + p {
+  margin-top: 1.15rem;
+}
+
+.memoriam-block {
+  margin-top: 3.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.memoriam-kicker {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+  color: var(--text-muted);
+}
+
+.memoriam-name {
+  margin: 0;
+  font-size: 1.85rem;
+}
+
+.memoriam-years {
+  margin: 0.5rem 0 0;
+  color: var(--text-muted);
+}
+
+/* Purpose statement */
+.purpose-wrap {
+  max-width: 64rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
 .purpose-statement {
   margin: 0;
   font-weight: 300;
@@ -646,7 +737,11 @@ body.theme-light .icon-moon {
   }
 }
 
-/* Care Compositions with Multi-Plane 3D Parallax */
+/* Care compositions */
+.care-composition + .care-composition {
+  margin-top: 7.5rem;
+}
+
 .care-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -657,7 +752,7 @@ body.theme-light .icon-moon {
 @media (min-width: 1024px) {
   .care-grid {
     grid-template-columns: 7fr 5fr;
-    gap: 4rem;
+    gap: 4.5rem;
   }
 
   .care-grid--reversed {
@@ -692,7 +787,6 @@ body.theme-light .icon-moon {
   }
 }
 
-/* Editorial Image Grading & Hover Scaling */
 .editorial-photo-wrap {
   overflow: hidden;
   border: 1px solid var(--border-color);
@@ -733,7 +827,6 @@ body.theme-light .editorial-photo-wrap {
   background-color: var(--bg-secondary);
   box-shadow: 0 28px 55px rgba(0, 0, 0, 0.45);
   will-change: transform;
-  transition: box-shadow 0.5s ease;
 }
 
 @media (min-width: 640px) {
@@ -745,15 +838,13 @@ body.theme-light .editorial-photo-wrap {
 .floating-frame--bl {
   bottom: -1rem;
   left: -0.25rem;
-  --base-rot: -6deg;
-  transform: translate3d(var(--px, 0px), var(--py, 0px), 44px) rotate(var(--base-rot));
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 44px) rotate(-6deg);
 }
 
 .floating-frame--tr {
   top: -1rem;
   right: -0.25rem;
-  --base-rot: 3deg;
-  transform: translate3d(var(--px, 0px), var(--py, 0px), 62px) rotate(var(--base-rot));
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 62px) rotate(3deg);
 }
 
 @media (min-width: 640px) {
@@ -772,7 +863,7 @@ body.theme-light .floating-frame {
   box-shadow: 0 22px 44px rgba(26, 26, 26, 0.18);
 }
 
-/* Programme Panels */
+/* Charitable treatment panels */
 .programme-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -820,7 +911,34 @@ body.theme-light .floating-frame {
   }
 }
 
-/* Impact Grid */
+.panel-tag {
+  display: inline-block;
+  margin-bottom: 1.75rem;
+  color: var(--text-muted);
+}
+
+.panel-badge {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #B8860B;
+  color: #B8860B;
+  font-size: 10px;
+}
+
+.panel-footer {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+.programme-panel--featured .panel-footer {
+  border-top-color: rgba(184, 134, 11, 0.35);
+  color: #B8860B;
+}
+
+/* Impact */
 .impact-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -840,7 +958,51 @@ body.theme-light .floating-frame {
   }
 }
 
-/* Masonry Gallery */
+.impact-note {
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.impact-ledger {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .impact-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .impact-ledger {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+.impact-pillar {
+  padding: 1.75rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-top: 2px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 13.5rem;
+}
+
+.impact-pillar-title {
+  margin: 0.75rem 0 0.65rem;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.65rem, 2.2vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* Hospital photography masonry */
 .masonry-grid {
   column-count: 1;
   column-gap: 1.15rem;
@@ -872,7 +1034,7 @@ body.theme-light .floating-frame {
   display: block;
 }
 
-/* Scroll Reveal (Progressive Enhancement: always visible if JS fails) */
+/* Scroll reveal */
 .reveal-ready .fade-up {
   opacity: 0;
   transform: translateY(40px);
@@ -886,7 +1048,7 @@ body.theme-light .floating-frame {
   transform: translateY(0);
 }
 
-/* Forest Green Closing Contact Section (#2C3A2A in both dark & light themes) */
+/* Forest contact section */
 .contact-forest {
   background-color: var(--forest);
   color: #F5F1EB;
@@ -902,25 +1064,96 @@ body.theme-light .floating-frame {
 @media (min-width: 1024px) {
   .contact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4rem;
+    gap: 4.5rem;
   }
 }
 
-.contact-forest .text-forest-muted {
+.contact-kicker {
+  margin: 0 0 1.25rem;
   color: rgba(245, 241, 235, 0.72);
 }
 
-.contact-forest .border-forest {
-  border-color: rgba(245, 241, 235, 0.18);
+.contact-forest-copy {
+  margin: 1.75rem 0 0;
+  max-width: 36rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  font-weight: 300;
+  color: rgba(245, 241, 235, 0.74);
 }
 
-/* Hardcoded select option background for forest section (spec compliance) */
+.contact-row {
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid rgba(245, 241, 235, 0.18);
+}
+
+.contact-row + .contact-row {
+  margin-top: 1.5rem;
+}
+
+.contact-label {
+  margin: 0 0 0.5rem;
+  color: rgba(245, 241, 235, 0.72);
+}
+
+.contact-value {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+.contact-institution {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+.contact-phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+.contact-email-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 300;
+  transition: opacity 0.25s ease;
+}
+
+.contact-email-link:hover {
+  opacity: 0.85;
+}
+
 .contact-forest select option {
   background-color: #2C3A2A;
   color: #F5F1EB;
 }
 
 /* Footer */
+.site-footer {
+  padding: 2.5rem 1.5rem;
+  background-color: var(--bg-main);
+  transition: background-color 0.35s ease;
+}
+
+@media (min-width: 640px) {
+  .site-footer {
+    padding: 2.5rem 2.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    padding: 2.5rem 4rem;
+  }
+}
+
 .site-footer-inner {
   max-width: 80rem;
   margin: 0 auto;
@@ -929,6 +1162,8 @@ body.theme-light .floating-frame {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
 }
 
 @media (min-width: 640px) {
@@ -938,19 +1173,45 @@ body.theme-light .floating-frame {
   }
 }
 
-/* Focus Accessibility */
+.footer-brand {
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.footer-sep {
+  margin: 0 0.45rem;
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.mobile-wa-btn {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 50;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  align-items: center;
+  justify-content: center;
+  background-color: #2C3A2A;
+  color: #F5F1EB;
+  border: 1px solid rgba(245, 241, 235, 0.25);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   .hero-bg-image,
   .scroll-hairline::after {
     animation: none !important;
