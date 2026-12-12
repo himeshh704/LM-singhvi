@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Dr. L.M. Singhvi Manav Sewa Kendra, Jodhpur, Rajasthan — Specialist dialysis and ophthalmic care guided by Service Above All (सेवा ही सर्वोपरि)." />
+  <meta name="description" content="Dr. L.M. Singhvi Manav Sewa Kendra, Jodhpur, Rajasthan — Quality dialysis at minimal cost and affordable eye care, guided by Service Above All (सेवा ही सर्वोपरि)." />
   <title>Dr. L.M. Singhvi Manav Sewa Kendra — Jodhpur, Rajasthan</title>
 
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230E0E0C'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23B8860B' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2942'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%232DD4BF' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"
   />
 
   <script>
     (function () {
       document.documentElement.classList.add('reveal-ready');
       try {
-        if (localStorage.getItem('lms-hospital-theme') === 'light') {
-          document.documentElement.classList.add('pre-light');
+        if (localStorage.getItem('lms-kendra-theme') === 'dark') {
+          document.documentElement.classList.add('pre-dark');
         }
       } catch (_) {}
     })();
@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -37,9 +37,9 @@
         theme: {
           extend: {
             fontFamily: {
-              serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+              heading: ['"Manrope"', '"Inter"', 'system-ui', 'sans-serif'],
               sans: ['"Inter"', 'system-ui', 'sans-serif'],
-              devanagari: ['"Noto Serif Devanagari"', 'Georgia', 'serif']
+              devanagari: ['"Noto Sans Devanagari"', '"Inter"', 'sans-serif']
             }
           }
         }
@@ -50,11 +50,11 @@
   <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="antialiased selection:bg-[#B8860B]/30">
+<body class="antialiased selection:bg-[#008577]/20">
   <script>
-    if (document.documentElement.classList.contains('pre-light')) {
-      document.body.classList.add('theme-light');
-      document.documentElement.classList.remove('pre-light');
+    if (document.documentElement.classList.contains('pre-dark')) {
+      document.body.classList.add('theme-dark');
+      document.documentElement.classList.remove('pre-dark');
     }
   </script>
 
@@ -62,11 +62,9 @@
     <div class="scroll-progress-fill"></div>
   </div>
 
-  <div class="film-grain" aria-hidden="true"></div>
-
   <header class="site-header">
     <nav aria-label="Primary Navigation" class="floating-nav hide-scrollbar overflow-x-auto">
-      <a href="#home" class="nav-brand font-serif-editorial">Dr. L.M. Singhvi</a>
+      <a href="#home" class="nav-brand font-heading">Dr. L.M. Singhvi</a>
       <span class="nav-divider hidden lg:inline-block" aria-hidden="true"></span>
 
       <a href="#home" data-section="home" class="nav-link is-active">Home</a>
@@ -82,17 +80,17 @@
         id="theme-toggle"
         type="button"
         aria-pressed="false"
-        aria-label="Switch to light mode"
-        title="Light mode"
+        aria-label="Switch to deep navy dark mode"
+        title="Dark navy mode"
         class="theme-icon-toggle"
       >
         <span class="sr-only">Toggle theme</span>
-        <svg class="theme-icon-svg icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="theme-icon-svg icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="theme-icon-svg icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg class="theme-icon-svg icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
     </nav>
@@ -117,26 +115,33 @@
           <div class="hero-row">
             <div class="hero-copy-col">
               <p class="caps-tracked hero-kicker">
-                JODHPUR, RAJASTHAN · CHARITABLE HEALTHCARE
+                Jodhpur, Rajasthan · Charitable Healthcare
               </p>
 
-              <h1 class="hero-title font-serif-editorial">
-                Quality Dialysis.<br />
-                <em class="italic font-normal">Minimal Cost.</em>
+              <h1 class="hero-title">
+                Quality Dialysis. <span class="hero-highlight">Minimal Cost.</span>
               </h1>
 
               <div class="hero-subblock">
-                <p class="font-serif-editorial hero-hospital-name">
+                <p class="hero-hospital-name">
                   Dr. L.M. Singhvi Manav Sewa Kendra
                 </p>
                 <p class="hero-motto">
-                  <span class="font-devanagari" lang="hi" style="color: #E3B94D;">सेवा ही सर्वोपरि</span>
+                  <span class="font-devanagari hero-motto-hindi" lang="hi">सेवा ही सर्वोपरि</span>
                   <span aria-hidden="true"> — </span>
-                  <em class="font-serif-editorial italic">Service Above All.</em>
+                  <span>Service Above All.</span>
                 </p>
                 <p class="hero-subcopy">
-                  Providing affordable dialysis treatment to kidney patients in Jodhpur, with a commitment to reducing the financial burden on patients and their families.
+                  Providing affordable dialysis treatment to kidney patients in Jodhpur, reducing the financial burden on patients and their families.
                 </p>
+
+                <div class="hero-cta-row">
+                  <a href="#contact" class="btn-teal-primary">
+                    <span>Enquire About Affordable Dialysis</span>
+                    <iconify-icon icon="ph:arrow-right" width="18" height="18" aria-hidden="true"></iconify-icon>
+                  </a>
+                  <a href="tel:+912912620061" class="hero-phone-link">Call 0291-2620061</a>
+                </div>
               </div>
             </div>
 
@@ -149,7 +154,7 @@
       </div>
     </section>
 
-    <section id="about" class="section-pad">
+    <section id="about" class="section-white section-pad">
       <div class="section-container about-grid">
         <div class="facility-viewer-wrap fade-up">
           <div id="facility-frame-viewer" class="facility-viewer">
@@ -190,11 +195,11 @@
           <p class="caps-tracked eyebrow">About the Institution · Jodhpur</p>
 
           <h2 class="section-heading">
-            Quality Healthcare at <em class="italic font-normal">Minimum Cost.</em>
+            Quality Healthcare at <span class="heading-accent">Minimum Cost.</span>
           </h2>
 
-          <p class="editorial-copy" style="margin-top: 1.5rem;">
-            Dr. L.M. Singhvi Manav Sewa Kendra is dedicated to making essential healthcare accessible through specialist medical services, modern technology and affordable treatment. Guided by <em class="italic">Service Above All</em> (<span class="font-devanagari" lang="hi">सेवा ही सर्वोपरि</span>), human welfare stands at the centre of daily clinical work.
+          <p class="editorial-copy" style="margin-top: 1.25rem;">
+            Dr. L.M. Singhvi Manav Sewa Kendra is dedicated to making essential healthcare accessible through specialist medical services, modern technology and affordable treatment. Guided by Service Above All (<span class="font-devanagari" lang="hi">सेवा ही सर्वोपरि</span>), human welfare stands at the centre of daily clinical work.
           </p>
 
           <div class="strength-list">
@@ -220,12 +225,12 @@
       </div>
     </section>
 
-    <section aria-label="Our Charitable Mission" class="section-pad section-border-y">
+    <section aria-label="Our Charitable Mission" class="section-soft-teal section-pad section-border-y">
       <div class="section-container mission-spread fade-up">
         <div>
           <div class="mission-motto-wrap">
             <span class="font-devanagari mission-devanagari" lang="hi">सेवा ही सर्वोपरि</span>
-            <span class="caps-tracked" style="color: var(--text-muted);">Service Above All</span>
+            <span class="caps-tracked" style="color: var(--accent);">Service Above All</span>
           </div>
 
           <h2 class="mission-statement">
@@ -241,27 +246,27 @@
           <div class="principles-list" style="margin-top: 2rem;">
             <div class="principle-row">
               <h3 class="principle-item-title">Quality Healthcare</h3>
-              <span class="caps-tracked" style="color: var(--text-muted);">Specialist Care</span>
+              <span class="caps-tracked" style="color: var(--accent);">Specialist Care</span>
             </div>
             <div class="principle-row">
               <h3 class="principle-item-title">Minimum Treatment Cost</h3>
-              <span class="caps-tracked" style="color: var(--text-muted);">Below-Cost Ethos</span>
+              <span class="caps-tracked" style="color: var(--accent);">Below-Cost Ethos</span>
             </div>
             <div class="principle-row">
               <h3 class="principle-item-title">Human Welfare</h3>
-              <span class="caps-tracked" style="color: var(--text-muted);">Community Duty</span>
+              <span class="caps-tracked" style="color: var(--accent);">Community Duty</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="healthcare" class="section-pad">
+    <section id="healthcare" class="section-white section-pad">
       <div class="section-container">
         <div class="section-header-block fade-up">
           <p class="caps-tracked eyebrow">Our Healthcare Centres</p>
           <h2 class="section-heading">
-            Specialist Renal &amp; <em class="italic font-normal">Ophthalmic Services.</em>
+            Specialist Renal &amp; <span class="heading-accent">Ophthalmic Services.</span>
           </h2>
         </div>
 
@@ -298,20 +303,20 @@
               </div>
             </div>
 
-            <span class="caps-tracked" style="color: var(--text-muted);">Jodhpur, Rajasthan · Patient-First Care</span>
+            <span class="caps-tracked" style="color: var(--accent);">Jodhpur, Rajasthan · Patient-First Care</span>
           </div>
 
           <div class="fade-up" style="transition-delay: 100ms;">
             <p class="caps-tracked centre-kicker">Specialist Renal Care</p>
-            <h3 class="dialysis-spotlight-heading font-serif-editorial">
-              Life-Sustaining Treatment at a <em class="italic font-normal">Minimal Cost.</em>
+            <h3 class="dialysis-spotlight-heading">
+              Life-Sustaining Treatment at a <span class="heading-accent">Minimal Cost.</span>
             </h3>
             <div class="rule-top">
               <p class="editorial-copy">
                 Dr. L.M. Singhvi Dialysis Centre provides specialist-supervised hemodialysis at a minimal financial contribution, prioritizing human welfare over commercial considerations.
               </p>
               <p class="editorial-copy" style="margin-top: 0.9rem;">
-                As stated in the institutional brochure, dialysis facilities are provided at <em class="italic" style="color: var(--text-main);">below-cost rates</em> to ease recurring expenses for kidney patients and their families.
+                As stated in the institutional brochure, dialysis facilities are provided at below-cost rates to ease recurring expenses for kidney patients and their families.
               </p>
 
               <div class="patient-awareness-banner">
@@ -319,8 +324,10 @@
                   किडनी मरीजों के लिए न्यूनतम खर्च पर डायलिसिस की सुविधा।
                 </p>
                 <div class="patient-awareness-actions">
-                  <a href="tel:+912912620061" class="caps-tracked awareness-link">Enquire Charges: 0291-2620061</a>
-                  <a href="#contact" class="caps-tracked" style="color: var(--text-muted);">Direct Desk: lmsmscjod@gmail.com</a>
+                  <a href="tel:+912912620061" class="btn-teal-inline">
+                    <span>Call for Charges: 0291-2620061</span>
+                  </a>
+                  <a href="#contact" class="awareness-link" style="font-size: 0.9375rem;">Email: lmsmscjod@gmail.com</a>
                 </div>
               </div>
 
@@ -385,7 +392,7 @@
       </div>
     </section>
 
-    <section class="section-pad section-border-top">
+    <section class="section-offwhite section-pad section-border-top">
       <div class="section-container">
         <div class="section-header-block fade-up">
           <p class="caps-tracked eyebrow">Technology &amp; Infrastructure</p>
@@ -397,7 +404,7 @@
         <div class="tech-grid fade-up">
           <div class="tech-col">
             <p class="caps-tracked" style="color: var(--accent);">Renal Care Unit</p>
-            <h3 class="sub-heading" style="margin-top: 0.5rem;">Dialysis Centre</h3>
+            <h3 class="sub-heading" style="margin-top: 0.45rem;">Dialysis Centre</h3>
             <ul class="tech-list">
               <li>Modern hemodialysis systems</li>
               <li>Ultrafiltration technology</li>
@@ -407,7 +414,7 @@
 
           <div class="tech-col">
             <p class="caps-tracked" style="color: var(--accent);">Ophthalmic Unit</p>
-            <h3 class="sub-heading" style="margin-top: 0.5rem;">Eye Hospital</h3>
+            <h3 class="sub-heading" style="margin-top: 0.45rem;">Eye Hospital</h3>
             <ul class="tech-list">
               <li>Modular operation theatre</li>
               <li>Phacoemulsification equipment</li>
@@ -420,20 +427,20 @@
       </div>
     </section>
 
-    <section id="impact" class="section-pad section-border-top">
+    <section id="impact" class="section-white section-pad section-border-top">
       <div class="section-container">
         <div class="section-header-block fade-up">
           <p class="caps-tracked eyebrow">Our Impact</p>
           <h2 class="section-heading">
-            Every Number <em class="italic font-normal">Represents a Life.</em>
+            Every Number <span class="heading-accent">Represents a Life.</span>
           </h2>
         </div>
 
         <div id="impact-stats-grid" class="impact-grid hidden"></div>
 
-        <div id="impact-qualitative-note" class="impact-note fade-up">
+        <div id="impact-qualitative-note" class="fade-up">
           <div class="impact-ledger">
-            <article class="impact-pillar" style="border-top-color: var(--accent);">
+            <article class="impact-pillar impact-pillar--priority">
               <div>
                 <span class="caps-tracked" style="color: var(--accent);">Primary Focus · Renal Cost</span>
                 <h3 class="impact-pillar-title">Dialysis at Below-Cost Rates</h3>
@@ -441,7 +448,7 @@
               <p class="editorial-copy">Verified per-session charge figures will be published upon management confirmation; patients may call 0291-2620061 directly.</p>
             </article>
 
-            <article class="impact-pillar" style="border-top-color: var(--accent);">
+            <article class="impact-pillar impact-pillar--priority">
               <div>
                 <span class="caps-tracked" style="color: var(--accent);">Primary Focus · Patients</span>
                 <h3 class="impact-pillar-title">Kidney Patients Served</h3>
@@ -469,12 +476,12 @@
       </div>
     </section>
 
-    <section id="trust" class="section-pad section-border-top">
+    <section id="trust" class="section-offwhite section-pad section-border-top">
       <div class="section-container">
         <div class="section-header-block fade-up">
           <p class="caps-tracked eyebrow">The People Behind the Mission</p>
           <h2 class="section-heading">
-            Trust Management &amp; <em class="italic font-normal">Governance.</em>
+            Trust Management &amp; <span class="heading-accent">Governance.</span>
           </h2>
         </div>
 
@@ -525,14 +532,14 @@
       </div>
     </section>
 
-    <section class="section-pad section-border-top">
+    <section class="section-white section-pad section-border-top">
       <div class="section-container">
         <div class="section-header-block fade-up">
           <p class="caps-tracked eyebrow">Support Our Mission</p>
           <h2 class="section-heading">
-            Your Contribution, <em class="italic font-normal">Someone’s Hope.</em>
+            Your Contribution, <span class="heading-accent">Someone’s Hope.</span>
           </h2>
-          <p class="editorial-copy" style="margin-top: 1.5rem;">
+          <p class="editorial-copy" style="margin-top: 1.25rem;">
             Support the institution’s mission of making quality healthcare accessible and affordable for patients facing financial hardship.
           </p>
         </div>
@@ -578,7 +585,7 @@
           </p>
           <a
             href="mailto:lmsmscjod@gmail.com?subject=Charitable%20Contribution%20Enquiry%20%E2%80%94%20Dr.%20L.M.%20Singhvi%20Manav%20Sewa%20Kendra"
-            class="editorial-link-pill caps-tracked"
+            class="btn-teal-inline"
           >
             <span>General Donation Enquiry</span>
             <iconify-icon icon="ph:arrow-up-right-light" width="16" height="16" aria-hidden="true"></iconify-icon>
@@ -614,7 +621,7 @@
       </div>
     </section>
 
-    <section class="section-pad section-border-top">
+    <section class="section-offwhite section-pad section-border-top">
       <div class="section-container">
         <div class="section-header-block fade-up">
           <p class="caps-tracked eyebrow">Inside the Kendra</p>
@@ -685,24 +692,24 @@
       </div>
     </section>
 
-    <section id="contact" class="contact-forest section-pad">
+    <section id="contact" class="contact-navy section-pad">
       <div class="section-container contact-grid">
         <div class="fade-up">
           <p class="caps-tracked contact-kicker">Jodhpur · Rajasthan</p>
           <h2 class="section-heading">
             Serving Humanity.<br />
-            <em class="italic font-normal">Restoring Hope.</em>
+            <span style="color: #5EEAD4;">Restoring Hope.</span>
           </h2>
-          <p class="contact-forest-copy">
-            Dr. L.M. Singhvi Manav Sewa Kendra is committed to providing specialist renal and ophthalmic care at affordable rates in Jodhpur, guided by <span class="font-devanagari" lang="hi">सेवा ही सर्वोपरि</span> — Service Above All.
+          <p class="contact-navy-copy">
+            Dr. L.M. Singhvi Manav Sewa Kendra is committed to providing specialist renal and ophthalmic care at affordable rates in Jodhpur, guided by <span class="font-devanagari" lang="hi" style="color: #5EEAD4;">सेवा ही सर्वोपरि</span> — Service Above All.
           </p>
         </div>
 
         <div class="fade-up" style="transition-delay: 120ms;">
           <div class="contact-row">
             <p class="caps-tracked contact-label">Institution</p>
-            <p class="font-serif-editorial contact-institution">Dr. L.M. Singhvi Manav Sewa Kendra</p>
-            <p class="contact-value" style="margin-top: 0.35rem; color: rgba(245, 241, 235, 0.78);">
+            <p class="contact-institution">Dr. L.M. Singhvi Manav Sewa Kendra</p>
+            <p class="contact-value" style="margin-top: 0.35rem; color: rgba(255, 255, 255, 0.85);">
               Jodhpur, Rajasthan, India
             </p>
           </div>
@@ -713,7 +720,7 @@
               <span>Administrative Office: <a href="tel:+912912620061" class="hover:underline underline-offset-4">0291-2620061</a></span>
               <span>Managing Trustee: <a href="tel:+919829021400" class="hover:underline underline-offset-4">+91 9829021400</a></span>
             </div>
-            <p class="contact-value" style="margin-top: 0.5rem; font-size: 0.92rem; color: rgba(245, 241, 235, 0.78);">
+            <p class="contact-value" style="margin-top: 0.55rem; color: rgba(255, 255, 255, 0.9);">
               <span class="font-devanagari" lang="hi">किडनी मरीजों के लिए न्यूनतम खर्च पर डायलिसिस की सुविधा — शुल्क एवं समय की जानकारी हेतु संपर्क करें।</span>
             </p>
           </div>
@@ -729,7 +736,7 @@
             </a>
           </div>
 
-          <div class="contact-row">
+          <div class="contact-row" style="border-bottom: 0; padding-bottom: 0;">
             <p class="caps-tracked contact-label">Eye Hospital</p>
             <div class="contact-phones">
               <a
@@ -755,16 +762,16 @@
     </section>
   </main>
 
-  <footer class="site-footer section-border-top">
+  <footer class="site-footer">
     <div class="site-footer-inner">
       <div>
-        <span class="font-serif-editorial footer-brand">Dr. L.M. Singhvi Manav Sewa Kendra</span>
+        <span class="footer-brand">Dr. L.M. Singhvi Manav Sewa Kendra</span>
         <span class="footer-sep">·</span>
         <span>Jodhpur, Rajasthan, India</span>
         <span class="footer-sep">·</span>
-        <span class="font-devanagari" lang="hi">सेवा ही सर्वोपरि</span>
+        <span class="font-devanagari footer-motto-teal" lang="hi">सेवा ही सर्वोपरि</span>
         <span class="footer-sep">·</span>
-        <em class="font-serif-editorial italic text-sm">Service Above All.</em>
+        <span>Service Above All.</span>
       </div>
 
       <div class="footer-meta">

@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const THEME_KEY = 'lms-hospital-theme';
+  const THEME_KEY = 'lms-kendra-theme';
   const reducedMotion = Boolean(
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
@@ -13,29 +13,29 @@
   const lerp = (a, b, t) => a + (b - a) * t;
 
   /* ------------------------------------------------------------------
-     Theme switcher (icon-only Moon/Sun with localStorage persistence)
+     Theme switcher (Default: White/Teal/Navy; Optional: Deep Navy)
   ------------------------------------------------------------------ */
   function initTheme() {
     const toggleBtn = document.getElementById('theme-toggle');
-    let activeTheme = 'dark';
+    let activeTheme = 'light';
 
     try {
       const stored = localStorage.getItem(THEME_KEY);
-      if (stored === 'light' || stored === 'dark') activeTheme = stored;
+      if (stored === 'dark' || stored === 'light') activeTheme = stored;
     } catch (_) {
       // Storage disabled
     }
 
     function apply(theme) {
-      const isLight = theme === 'light';
-      document.body.classList.toggle('theme-light', isLight);
+      const isDark = theme === 'dark';
+      document.body.classList.toggle('theme-dark', isDark);
       if (toggleBtn) {
-        toggleBtn.setAttribute('aria-pressed', String(isLight));
+        toggleBtn.setAttribute('aria-pressed', String(isDark));
         toggleBtn.setAttribute(
           'aria-label',
-          isLight ? 'Switch to dark mode' : 'Switch to light mode'
+          isDark ? 'Switch to light healthcare mode' : 'Switch to deep navy dark mode'
         );
-        toggleBtn.setAttribute('title', isLight ? 'Dark mode' : 'Light mode');
+        toggleBtn.setAttribute('title', isDark ? 'Light mode' : 'Dark navy mode');
       }
     }
 
@@ -43,7 +43,7 @@
 
     if (toggleBtn) {
       toggleBtn.addEventListener('click', () => {
-        const next = document.body.classList.contains('theme-light') ? 'dark' : 'light';
+        const next = document.body.classList.contains('theme-dark') ? 'light' : 'dark';
         apply(next);
         try {
           localStorage.setItem(THEME_KEY, next);
@@ -229,14 +229,14 @@
     grid.innerHTML = verified
       .map(
         (m, idx) => `
-        <div class="rule-top fade-up" style="transition-delay: ${idx * 100}ms;">
+        <div class="rule-top fade-up" style="transition-delay: ${idx * 100}ms; ${idx < 2 ? 'border-top: 2px solid var(--accent);' : ''}">
           <div
-            class="font-serif-editorial text-7xl md:text-8xl font-light tracking-tight leading-none mb-4 impact-counter"
+            class="impact-counter text-6xl md:text-7xl tracking-tight leading-none mb-3"
             data-target="${Number(m.value)}"
             data-prefix="${m.prefix || ''}"
             data-suffix="${m.suffix || ''}"
           >0</div>
-          <p class="caps-tracked" style="color: var(--text-muted);">${m.label}</p>
+          <p class="caps-tracked" style="color: ${idx < 2 ? 'var(--accent)' : 'var(--text-muted)'};">${m.label}</p>
         </div>`
       )
       .join('');
