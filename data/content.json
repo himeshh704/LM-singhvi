@@ -1,21 +1,55 @@
 {
   "institution": {
-    "name": "Dr. L.M. Singhvi Hospital",
-    "registryName": "Dr. L.M. Singhvi Manav Sewa Kendra",
-    "trust": "Chakshu Chikitsa Sewa Samiti",
+    "name": "Dr. L.M. Singhvi Manav Sewa Kendra",
     "city": "Jodhpur, Rajasthan, India",
-    "tagline": "Healthcare with Humanity."
+    "mottoDevanagari": "सेवा ही सर्वोपरि",
+    "mottoEnglish": "Service Above All.",
+    "centres": [
+      "Dr. L.M. Singhvi Dialysis Centre",
+      "Dr. L.M. Singhvi Eye Hospital"
+    ],
+    "eyeHospitalOperator": "Chakshu Chikitsa Sewa Samiti, Chandi Hall, Jodhpur"
   },
   "legacy": {
     "personName": "Dr. Laxmi Mall Singhvi",
     "years": "1931 — 2007",
     "honours": [
       "Padma Bhushan (1998)",
-      "High Commissioner for India to the UK (1991–1997)",
+      "High Commissioner for India to the United Kingdom (1991–1997)",
       "Advocate General of Rajasthan (1972–1977)",
       "Member of Parliament, Lok Sabha & Rajya Sabha"
     ],
     "foundedBySinghviVerified": false
+  },
+  "centres": {
+    "dialysis": {
+      "name": "Dr. L.M. Singhvi Dialysis Centre",
+      "label": "SPECIALIST RENAL CARE",
+      "heading": "Life-Sustaining Care, Made Accessible.",
+      "facilities": [
+        "Specialist-supervised hemodialysis",
+        "Modern dialysis equipment",
+        "Ultrafiltration for excess fluid removal",
+        "Affordable treatment",
+        "Experienced medical professionals"
+      ]
+    },
+    "eyeHospital": {
+      "name": "Dr. L.M. Singhvi Eye Hospital",
+      "label": "SPECIALIST OPHTHALMIC CARE",
+      "heading": "Restoring Vision. Restoring Independence.",
+      "facilities": [
+        "Comprehensive eye examinations",
+        "Modular operation theatre",
+        "Phacoemulsification cataract surgery",
+        "Intraocular lens implantation",
+        "OCT and perimetry diagnostics",
+        "Retinal examinations and treatment",
+        "Glaucoma care",
+        "Ophthalmic laser treatment",
+        "Treatment for squint, pterygium and tear-duct conditions"
+      ]
+    }
   },
   "impact": {
     "verified": false,
@@ -23,6 +57,7 @@
       {
         "id": "patientsTreated",
         "label": "Total Patients Treated",
+        "scope": "Institution-wide (pending split verification)",
         "value": null,
         "suffix": "+",
         "prefix": "",
@@ -31,100 +66,138 @@
       {
         "id": "dialysisSessions",
         "label": "Dialysis Sessions Completed",
+        "scope": "Dr. L.M. Singhvi Dialysis Centre",
         "value": null,
         "suffix": "+",
         "prefix": "",
         "verified": false
       },
       {
-        "id": "charitableSessions",
-        "label": "Free & Subsidized Sessions",
+        "id": "eyeSurgeries",
+        "label": "Eye Surgeries Performed",
+        "scope": "Dr. L.M. Singhvi Eye Hospital",
         "value": null,
         "suffix": "+",
         "prefix": "",
         "verified": false
       },
       {
-        "id": "sessionCost",
-        "label": "Cost Per Dialysis Session",
+        "id": "charitablePatients",
+        "label": "Patients Receiving Charitable Assistance",
+        "scope": "Institution-wide",
+        "value": null,
+        "suffix": "+",
+        "prefix": "",
+        "verified": false
+      },
+      {
+        "id": "dialysisCost",
+        "label": "Dialysis Treatment Cost",
+        "scope": "Dr. L.M. Singhvi Dialysis Centre",
         "value": null,
         "suffix": "",
         "prefix": "₹",
         "verified": false
+      },
+      {
+        "id": "freeEyeCamps",
+        "label": "Free Eye-Care Camps",
+        "scope": "Chakshu Chikitsa Sewa Samiti",
+        "value": null,
+        "suffix": "+",
+        "prefix": "",
+        "verified": false
       }
     ]
+  },
+  "trust": {
+    "verifiedCurrent": false,
+    "leadership": [
+      {
+        "name": "Dr. Abhishek Manu Singhvi",
+        "role": "Chairman"
+      },
+      {
+        "name": "Dr. K.N. Bhandari",
+        "role": "Managing Trustee"
+      }
+    ],
+    "members": [
+      "Dr. Narendra Singh Bhandari",
+      "Smt. Kamla Singhvi",
+      "Shri Sumer Singh Rajpurohit",
+      "Smt. Anita Singhvi",
+      "Shri Devendra Mehta",
+      "Shri Gulab Mal Singhvi",
+      "Avishkar Manu Singhvi"
+    ]
+  },
+  "contributions": {
+    "tiers": [
+      { "title": "Patron", "amount": "₹11,00,000" },
+      { "title": "Lifetime Member", "amount": "₹5,00,000" },
+      { "title": "Honorary Member", "amount": "₹1,50,000" }
+    ],
+    "taxExemptions": {
+      "section80G": { "claimedInBrochure": true, "verified": false },
+      "section12A": { "claimedInBrochure": true, "verified": false }
+    }
+  },
+  "banking": {
+    "verified": false,
+    "accountName": "DR LM SINGHVI MANAV SEWA KENDRA",
+    "bank": "IDBI Bank",
+    "accountNumber": "0058104000516884",
+    "ifsc": "IBKL0000058"
+  },
+  "contact": {
+    "adminOffice": { "display": "0291-2620061", "href": "tel:+912912620061" },
+    "managingTrustee": { "display": "+91 9829021400", "href": "tel:+919829021400" },
+    "dialysisEmail": "lmsmscjod@gmail.com",
+    "eyeHospitalEmail": "ccssjod@gmail.com",
+    "eyeHospitalWebsite": "https://www.eyehospitalchandihall.com",
+    "eyeHospitalWebsiteDisplay": "eyehospitalchandihall.com",
+    "location": "Jodhpur, Rajasthan, India",
+    "addressVerified": "Near RSEB Colony, Shastri Nagar Circle, Jodhpur, Rajasthan – 342003",
+    "whatsappNumber": null,
+    "enquiryEndpoint": null
   },
   "gallery": [
     {
       "id": "infrastructure",
-      "category": "Hospital Infrastructure",
-      "caption": "Reception & Waiting Hall · Shastri Nagar",
+      "category": "Eye Hospital Reception",
       "src": "assets/images/hospital-lobby.jpg",
-      "verifiedAuthentic": true,
-      "sourceUrl": "https://www.eyehospitaljodhpur.com/img/gallery/hospital5.jpeg",
-      "aspectClass": "aspect-[4/3]"
+      "verifiedAuthentic": true
     },
     {
       "id": "community-event",
-      "category": "Community Welfare",
-      "caption": "Institutional Recognition Programme",
+      "category": "Institutional Recognition",
       "src": "assets/images/hospital-community-event.jpg",
-      "verifiedAuthentic": true,
-      "sourceUrl": "https://www.eyehospitaljodhpur.com/img/gallery/activity2.jpeg",
-      "aspectClass": "aspect-[3/4]"
+      "verifiedAuthentic": true
     },
     {
-      "id": "environment",
-      "category": "Clinical Environment",
-      "caption": "Surgical & Clinical Team",
+      "id": "clinical-ot",
+      "category": "Modular Operation Theatre",
       "src": "assets/images/hospital-clinical-ot.jpg",
-      "verifiedAuthentic": true,
-      "sourceUrl": "https://www.eyehospitaljodhpur.com/img/equipment/WhatsApp%20Image%202024-06-21%20at%202.17.26%20PM.jpeg",
-      "aspectClass": "aspect-[4/3]"
+      "verifiedAuthentic": true
     },
     {
-      "id": "staff",
-      "category": "Medical Staff",
-      "caption": "Medical Staff & Clinical Instrumentation",
+      "id": "medical-staff",
+      "category": "Clinical & Diagnostic Team",
       "src": "assets/images/hospital-medical-staff.jpg",
-      "verifiedAuthentic": true,
-      "sourceUrl": "https://www.eyehospitaljodhpur.com/img/equipment/WhatsApp%20Image%202025-01-29%20at%202.46.20%20PM.jpeg",
-      "aspectClass": "aspect-[4/3]"
+      "verifiedAuthentic": true
     },
     {
       "id": "welfare",
       "category": "Community Welfare",
-      "caption": "Community Welfare Assembly",
       "src": "assets/images/hospital-community-assembly.jpg",
-      "verifiedAuthentic": true,
-      "sourceUrl": "https://www.eyehospitaljodhpur.com/img/gallery/hospital4.jpeg",
-      "aspectClass": "aspect-[4/3]"
+      "verifiedAuthentic": true
     },
     {
       "id": "training",
-      "category": "Medical Staff",
-      "caption": "Clinical Orientation Workshop",
+      "category": "Clinical Orientation",
       "src": "assets/images/hospital-training.jpg",
-      "verifiedAuthentic": true,
-      "sourceUrl": "https://www.eyehospitaljodhpur.com/img/gallery/activity1.jpeg",
-      "aspectClass": "aspect-[4/3]"
+      "verifiedAuthentic": true
     }
-  ],
-  "contact": {
-    "address": "Near RSEB (Discom) Colony, Sector-H, Shastri Nagar Circle, Jodhpur, Rajasthan – 342003",
-    "phones": [
-      {
-        "display": "+91 291 262 1356",
-        "href": "tel:+912912621356"
-      },
-      {
-        "display": "+91 291 262 5438",
-        "href": "tel:+912912625438"
-      }
-    ],
-    "email": "ccssjod@gmail.com",
-    "whatsappNumber": null,
-    "charitableEnquiryChannel": null,
-    "enquiryEndpoint": null
-  }
+  ]
 }

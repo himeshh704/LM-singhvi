@@ -1,27 +1,30 @@
-# Pending Verification Log — Dr. L.M. Singhvi Hospital
+# Pending Verification Log — Dr. L.M. Singhvi Manav Sewa Kendra
 
-Items listed below are either part of the working client brief awaiting hospital confirmation or unverified operational details excluded from public display until signed off by the hospital administration / Chakshu Chikitsa Sewa Samiti.
+Items listed below require current administrative confirmation from the Trust before public activation or represent media pending extraction from supplied brochure image files.
 
-## 1. Clinical & Dialysis Statistics (`data/content.json -> impact.metrics`)
-- [ ] **Total patients treated** (Dialysis / Hospital unit — must NOT reuse eye-care network counts)
-- [ ] **Dialysis sessions completed** (Verified cumulative total)
-- [ ] **Free and subsidized sessions** (Verified count of charitable / subsidized sessions)
-- [ ] **Cost per dialysis session** (Verified base patient fee in INR, plus eligibility criteria)
+## 1. Impact & Clinical Statistics (`data/content.json -> impact.metrics`)
+- [ ] **Total patients treated** (clearly scoped; do not conflate Eye Hospital network counts with Dialysis Centre counts)
+- [ ] **Dialysis sessions completed**
+- [ ] **Eye surgeries performed**
+- [ ] **Patients receiving charitable assistance**
+- [ ] **Dialysis treatment cost** (verified current fee / below-cost contribution rate)
+- [ ] **Free eye-care camps**
 
-## 2. Dialysis Unit & Service Confirmation
-- [ ] Official confirmation of operational hemodialysis unit capacity (number of machines, shift timings, nephrologist supervision) at the Shastri Nagar facility.
-- [ ] Eligibility documentation and formal criteria for **Fully Free Dialysis** and **Subsidized Dialysis** tiers.
-- [ ] Confirmation of whether Ayushman Bharat PM-JAY / Rajasthan Chiranjeevi / RGHS dialysis packages are active on-site.
+## 2. Free Treatment & Subsidy Criteria
+- [ ] Confirm official eligibility rules and documentation for free or subsidized treatment before publishing any "free treatment" claims.
 
-## 3. Historical & Governance Clarification
-- [ ] Clarify the exact founding history of *Dr. L.M. Singhvi Manav Sewa Kendra* and whether Dr. Laxmi Mall Singhvi or his family trust played a direct founding/patronage role.
+## 3. Trust Governance, Registrations & Banking
+- [ ] Confirm current Trust Board composition and exact English spellings for all nine trustees (`Dr. Abhishek Manu Singhvi`, `Dr. K.N. Bhandari`, `Dr. Narendra Singh Bhandari`, `Smt. Kamla Singhvi`, `Shri Sumer Singh Rajpurohit`, `Smt. Anita Singhvi`, `Shri Devendra Mehta`, `Shri Gulab Mal Singhvi`, `Avishkar Manu Singhvi`).
+- [ ] Verify active **Section 80G** and **Section 12A** registration certificates before publishing tax-exemption status.
+- [ ] Confirm current **IDBI Bank** details (`0058104000516884` / `IBKL0000058`) with Trust administration before switching `banking.verified: true` in `data/content.json` to enable the expandable copy-to-clipboard banking panel.
 
-## 4. Authentic Media & Dialysis Unit Photography
-Hospital exterior, lobby, clinical team, staff, and community photographs have been sourced from the official website (`eyehospitaljodhpur.com`), and Dr. L.M. Singhvi's archival portrait is cropped from the official 2006 Government of India PIB photograph on Wikimedia Commons. Once the dedicated dialysis wing supplies site-specific photographs, update the dialysis care plates in Section 02 & Section 05:
-- [ ] Replace `assets/images/care-dialysis-main.jpg`, `care-dialysis-detail-1.jpg`, `care-dialysis-detail-2.jpg`, and `care-barrier-main.jpg` with site-specific, consented hemodialysis unit photographs from the Shastri Nagar facility.
-- [ ] Add a dedicated verified dialysis equipment photograph to `data/content.json` (`gallery[]`) once the dialysis unit equipment is photographed.
+## 4. Contact & Domain Validity
+- [ ] Confirm validity of brochure contacts before production launch: `0291-2620061`, `+91 9829021400`, `lmsmscjod@gmail.com`, `ccssjod@gmail.com`, and `eyehospitalchandihall.com`.
+- [ ] Verify whether an official institutional WhatsApp helpline exists (do not treat `+91 9829021400` as WhatsApp).
 
-## 5. Contact & Contribution Channels
-- [ ] **Verified WhatsApp Number:** Currently `null` in `data/content.json`. Mobile-only WhatsApp floating button remains hidden until a verified official number is supplied.
-- [ ] **Charitable Contribution Enquiry Channel:** Official bank/trust donation coordinates, 80G tax-exemption status, or dedicated donor desk contact (currently omitted publicly).
-- [ ] **Enquiry Form Endpoint:** Currently `null`; direct `tel:` and `mailto:ccssjod@gmail.com` links are active instead of an unbacked web form.
+## 5. Brochure Photographs Extraction
+- [ ] Obtain original brochure image scans and extract/perspective-crop authentic photographs of:
+  - Dialysis centre interiors
+  - Dialysis equipment
+  - Eye hospital reception / additional clinical infrastructure
+- [ ] Confirm patient consent for any clinical photographs showing identifiable patients.

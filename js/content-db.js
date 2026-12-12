@@ -1,67 +1,37 @@
 /**
- * Institutional Content Database
- * Mirrors data/content.json so the application operates cleanly both over HTTP
- * (fetching data/content.json) and over direct file:// viewing without CORS errors.
+ * Institutional Content Database (file:// & HTTP compatible mirror of data/content.json)
  */
 window.SINGHVI_CONTENT_DB = {
   institution: {
-    name: "Dr. L.M. Singhvi Hospital",
-    registryName: "Dr. L.M. Singhvi Manav Sewa Kendra",
-    trust: "Chakshu Chikitsa Sewa Samiti",
+    name: "Dr. L.M. Singhvi Manav Sewa Kendra",
     city: "Jodhpur, Rajasthan, India",
-    tagline: "Healthcare with Humanity."
-  },
-  legacy: {
-    personName: "Dr. Laxmi Mall Singhvi",
-    years: "1931 — 2007",
-    foundedBySinghviVerified: false
+    mottoDevanagari: "सेवा ही सर्वोपरि",
+    mottoEnglish: "Service Above All."
   },
   impact: {
     verified: false,
     metrics: [
-      {
-        id: "patientsTreated",
-        label: "Total Patients Treated",
-        value: null,
-        suffix: "+",
-        prefix: "",
-        verified: false
-      },
-      {
-        id: "dialysisSessions",
-        label: "Dialysis Sessions Completed",
-        value: null,
-        suffix: "+",
-        prefix: "",
-        verified: false
-      },
-      {
-        id: "charitableSessions",
-        label: "Free & Subsidized Sessions",
-        value: null,
-        suffix: "+",
-        prefix: "",
-        verified: false
-      },
-      {
-        id: "sessionCost",
-        label: "Cost Per Dialysis Session",
-        value: null,
-        suffix: "",
-        prefix: "₹",
-        verified: false
-      }
+      { id: "patientsTreated", label: "Total Patients Treated", value: null, suffix: "+", prefix: "", verified: false },
+      { id: "dialysisSessions", label: "Dialysis Sessions Completed", value: null, suffix: "+", prefix: "", verified: false },
+      { id: "eyeSurgeries", label: "Eye Surgeries Performed", value: null, suffix: "+", prefix: "", verified: false },
+      { id: "charitablePatients", label: "Patients Receiving Charitable Assistance", value: null, suffix: "+", prefix: "", verified: false },
+      { id: "dialysisCost", label: "Dialysis Treatment Cost", value: null, suffix: "", prefix: "₹", verified: false },
+      { id: "freeEyeCamps", label: "Free Eye-Care Camps", value: null, suffix: "+", prefix: "", verified: false }
     ]
   },
+  banking: {
+    verified: false,
+    accountName: "DR LM SINGHVI MANAV SEWA KENDRA",
+    bank: "IDBI Bank",
+    accountNumber: "0058104000516884",
+    ifsc: "IBKL0000058"
+  },
   contact: {
-    address: "Near RSEB (Discom) Colony, Sector-H, Shastri Nagar Circle, Jodhpur, Rajasthan – 342003",
-    phones: [
-      { display: "+91 291 262 1356", href: "tel:+912912621356" },
-      { display: "+91 291 262 5438", href: "tel:+912912625438" }
-    ],
-    email: "ccssjod@gmail.com",
-    whatsappNumber: null,
-    charitableEnquiryChannel: null,
-    enquiryEndpoint: null
+    adminOffice: { display: "0291-2620061", href: "tel:+912912620061" },
+    managingTrustee: { display: "+91 9829021400", href: "tel:+919829021400" },
+    dialysisEmail: "lmsmscjod@gmail.com",
+    eyeHospitalEmail: "ccssjod@gmail.com",
+    eyeHospitalWebsite: "eyehospitalchandihall.com",
+    whatsappNumber: null
   }
 };

@@ -401,6 +401,47 @@
     }
   }
 
+  function hydrateBanking(db) {
+    const panel = document.getElementById('banking-details-panel');
+    if (!panel) return;
+
+    const bank = db?.banking;
+    if (!bank || bank.verified !== true) {
+      panel.classList.add('hidden');
+      return;
+    }
+
+    const setField = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val) el.textContent = val;
+    };
+
+    setField('bank-account-name', bank.accountName);
+    setField('bank-institution', bank.bank);
+    setField('bank-account-number', bank.accountNumber);
+    setField('bank-ifsc', bank.ifsc);
+
+    panel.querySelectorAll('[data-copy-target]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const targetEl = document.getElementById(btn.getAttribute('data-copy-target'));
+        const text = targetEl?.textContent?.trim();
+        if (!text || !navigator.clipboard) return;
+        const original = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = 'Copied';
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 1600);
+        } catch (_) {
+          // Clipboard access blocked
+        }
+      });
+    });
+
+    panel.classList.remove('hidden');
+  }
+
   async function loadContentDatabase() {
     let db = window.SINGHVI_CONTENT_DB || null;
     if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
@@ -415,6 +456,7 @@
     if (db) {
       hydrateImpact(db);
       hydrateWhatsApp(db);
+      hydrateBanking(db);
     }
   }
 

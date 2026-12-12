@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Dr. L.M. Singhvi Hospital, Jodhpur, Rajasthan — Compassionate dialysis care, affordable treatment and charitable support." />
-  <title>Dr. L.M. Singhvi Hospital — Jodhpur, Rajasthan</title>
+  <meta name="description" content="Dr. L.M. Singhvi Manav Sewa Kendra, Jodhpur, Rajasthan — Specialist dialysis and ophthalmic care guided by Service Above All (सेवा ही सर्वोपरि)." />
+  <title>Dr. L.M. Singhvi Manav Sewa Kendra — Jodhpur, Rajasthan</title>
 
   <link
     rel="icon"
@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
@@ -38,7 +38,8 @@
           extend: {
             fontFamily: {
               serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-              sans: ['"Inter"', 'system-ui', 'sans-serif']
+              sans: ['"Inter"', 'system-ui', 'sans-serif'],
+              devanagari: ['"Noto Serif Devanagari"', 'Georgia', 'serif']
             }
           }
         }
@@ -66,12 +67,13 @@
   <header class="site-header">
     <nav aria-label="Primary Navigation" class="floating-nav hide-scrollbar overflow-x-auto">
       <a href="#home" class="nav-brand font-serif-editorial">Dr. L.M. Singhvi</a>
-      <span class="nav-divider hidden md:inline-block" aria-hidden="true"></span>
+      <span class="nav-divider hidden lg:inline-block" aria-hidden="true"></span>
 
       <a href="#home" data-section="home" class="nav-link is-active">Home</a>
-      <a href="#about" data-section="about" class="nav-link">About</a>
-      <a href="#care" data-section="care" class="nav-link">Care</a>
+      <a href="#legacy" data-section="legacy" class="nav-link">Legacy</a>
+      <a href="#healthcare" data-section="healthcare" class="nav-link">Healthcare</a>
       <a href="#impact" data-section="impact" class="nav-link">Impact</a>
+      <a href="#trust" data-section="trust" class="nav-link">Trust</a>
       <a href="#contact" data-section="contact" class="nav-link">Contact</a>
 
       <span class="nav-divider" aria-hidden="true"></span>
@@ -102,7 +104,7 @@
         <div class="hero-bg-layer">
           <img
             src="assets/images/hospital-exterior.jpg"
-            alt="Exterior view of Dr. L.M. Singhvi Manav Sewa Kendra in Shastri Nagar, Jodhpur, Rajasthan"
+            alt="Exterior view of Dr. L.M. Singhvi Manav Sewa Kendra in Jodhpur, Rajasthan"
             class="hero-bg-image"
             decoding="sync"
             fetchpriority="high"
@@ -115,20 +117,24 @@
           <div class="hero-row">
             <div class="hero-copy-col">
               <p class="caps-tracked hero-kicker">
-                JODHPUR, RAJASTHAN · HEALTHCARE &amp; HUMANITY
+                JODHPUR, RAJASTHAN · CHARITABLE HEALTHCARE
               </p>
 
               <h1 class="hero-title font-serif-editorial">
-                Making Quality Healthcare<br />
-                Accessible to <em class="italic font-normal">Everyone.</em>
+                Healthcare with <em class="italic font-normal">Humanity.</em>
               </h1>
 
               <div class="hero-subblock">
                 <p class="font-serif-editorial hero-hospital-name">
-                  Dr. L.M. Singhvi Hospital
+                  Dr. L.M. Singhvi Manav Sewa Kendra
+                </p>
+                <p class="hero-motto">
+                  <span class="font-devanagari" lang="hi">सेवा ही सर्वोपरि</span>
+                  <span aria-hidden="true"> · </span>
+                  <em class="font-serif-editorial italic">Service Above All.</em>
                 </p>
                 <p class="hero-subcopy">
-                  Compassionate dialysis care, affordable treatment and charitable support for those who need it most.
+                  Making quality dialysis and eye care accessible through modern medical facilities, affordable treatment and a commitment to serving humanity.
                 </p>
               </div>
             </div>
@@ -151,7 +157,7 @@
             <figure class="deck-card" data-card="0" data-pos="0">
               <img
                 src="assets/images/hospital-lobby.jpg"
-                alt="Reception and waiting hall at Dr. L.M. Singhvi Hospital, Shastri Nagar"
+                alt="Reception and waiting area at Dr. L.M. Singhvi Manav Sewa Kendra, Jodhpur"
                 loading="lazy"
                 decoding="async"
               />
@@ -159,7 +165,7 @@
             <figure class="deck-card" data-card="1" data-pos="1">
               <img
                 src="assets/images/hospital-clinical-ot.jpg"
-                alt="Surgical and clinical specialists inside the hospital modular theatre"
+                alt="Modular surgical theatre and specialist care inside Dr. L.M. Singhvi Eye Hospital"
                 loading="lazy"
                 decoding="async"
               />
@@ -167,53 +173,104 @@
             <figure class="deck-card" data-card="2" data-pos="2">
               <img
                 src="assets/images/hospital-medical-staff.jpg"
-                alt="Medical care team and diagnostic instrumentation at the hospital"
+                alt="Medical professionals and clinical equipment serving patients in Jodhpur"
                 loading="lazy"
                 decoding="async"
               />
             </figure>
           </div>
 
-          <div class="deck-caption-bar" role="tablist" aria-label="Hospital spatial views">
+          <div class="deck-caption-bar" role="tablist" aria-label="Institutional facility views">
             <button type="button" class="deck-pill is-active" data-select-card="0">01 · Reception</button>
-            <button type="button" class="deck-pill" data-select-card="1">02 · Clinical Care</button>
-            <button type="button" class="deck-pill" data-select-card="2">03 · Medical Team</button>
+            <button type="button" class="deck-pill" data-select-card="1">02 · Eye Hospital</button>
+            <button type="button" class="deck-pill" data-select-card="2">03 · Clinical Team</button>
           </div>
         </div>
 
         <div class="fade-up" data-scroll-depth="0.04" style="transition-delay: 120ms;">
-          <p class="caps-tracked eyebrow">01 — WHY OUR HOSPITAL</p>
+          <p class="caps-tracked eyebrow">01 — ABOUT THE INSTITUTION</p>
 
           <h2 class="section-heading">
-            Six Decades of Care.<br />
-            <em class="italic font-normal">Built on Trust.</em>
+            Quality Healthcare.<br />
+            <em class="italic font-normal">Minimum Cost.</em>
           </h2>
+
+          <p class="editorial-copy" style="margin-top: 1.5rem;">
+            Dr. L.M. Singhvi Manav Sewa Kendra is dedicated to making essential healthcare accessible through specialist medical services, modern technology and affordable treatment. Guided by the principle of <em class="italic">Service Above All</em> (<span class="font-devanagari" lang="hi">सेवा ही सर्वोपरि</span>), the institution places human welfare at the centre of its healthcare mission.
+          </p>
 
           <div class="strength-list">
             <button type="button" class="strength-item is-active" data-select-card="0">
               <span class="caps-tracked strength-index">01</span>
-              <span class="strength-title">Charitable Heritage Since 1957</span>
-              <p class="strength-desc">Operated by Chakshu Chikitsa Sewa Samiti, serving Jodhpur and western Rajasthan non-profit.</p>
+              <span class="strength-title">Dr. L.M. Singhvi Dialysis Centre</span>
+              <p class="strength-desc">Specialist-supervised hemodialysis with modern equipment and ultrafiltration at below-cost contributions.</p>
             </button>
 
             <button type="button" class="strength-item" data-select-card="1">
               <span class="caps-tracked strength-index">02</span>
-              <span class="strength-title">Central Shastri Nagar Access</span>
-              <p class="strength-desc">Positioned near MDM and AIIMS corridors for city and rural families.</p>
+              <span class="strength-title">Dr. L.M. Singhvi Eye Hospital</span>
+              <p class="strength-desc">Operated by Chakshu Chikitsa Sewa Samiti, Chandi Hall, Jodhpur — diagnostic and surgical ophthalmic care.</p>
             </button>
 
             <button type="button" class="strength-item" data-select-card="2">
               <span class="caps-tracked strength-index">03</span>
-              <span class="strength-title">Dialysis &amp; Hardship Waivers</span>
-              <p class="strength-desc">Accessible hemodialysis with PM-JAY welfare support and compassionate clinical teams.</p>
+              <span class="strength-title">Human Welfare First</span>
+              <p class="strength-desc">Uniting clinical discipline with charitable community support across Jodhpur and western Rajasthan.</p>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <section aria-label="Our Purpose" class="section-pad section-border-y">
+    <section id="legacy" class="section-pad section-border-top">
+      <div class="section-container legacy-grid">
+        <div class="fade-up" data-scroll-depth="-0.03">
+          <div class="portrait-box">
+            <div class="portrait-inner">
+              <img
+                src="assets/images/dr-lm-singhvi-portrait.jpg"
+                alt="Monochrome portrait of Dr. Laxmi Mall Singhvi (1931–2007), jurist, diplomat, parliamentarian and scholar"
+                loading="lazy"
+                decoding="async"
+                class="grayscale-photo"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-up" data-scroll-depth="0.03" style="transition-delay: 120ms;">
+          <p class="caps-tracked eyebrow">02 — THE LEGACY</p>
+
+          <h2 class="section-heading">
+            A Legacy of Service.<br />
+            <em class="italic font-normal">A Commitment to Humanity.</em>
+          </h2>
+
+          <div class="legacy-copy-stack">
+            <p class="editorial-copy">
+              Dr. Laxmi Mall Singhvi (1931–2007) was a distinguished jurist, diplomat, parliamentarian, scholar and Padma Bhushan recipient from Jodhpur.
+            </p>
+            <p class="editorial-copy">
+              Known internationally for his scholarship in constitutional law and public service—including serving as India’s High Commissioner to the United Kingdom—his name inspires a mission rooted in public duty and human dignity.
+            </p>
+          </div>
+
+          <div class="memoriam-block">
+            <p class="memoriam-label">In Memoriam</p>
+            <p class="memoriam-name">Dr. Laxmi Mall Singhvi</p>
+            <p class="caps-tracked memoriam-years">1931 — 2007</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Our Charitable Mission" class="section-pad section-border-y">
       <div class="purpose-wrap fade-up">
+        <div class="mission-motto-wrap">
+          <span class="font-devanagari mission-devanagari" lang="hi">सेवा ही सर्वोपरि</span>
+          <span class="caps-tracked" style="color: var(--text-muted);">Service Above All</span>
+        </div>
+
         <p class="purpose-statement font-serif-editorial">
           Healthcare should be defined by
           <span
@@ -221,24 +278,43 @@
             style="background-image: url('assets/images/glyph-care.jpg');"
             aria-hidden="true"
           ></span>
-          <em class="italic font-normal">humanity,</em> not by a patient’s
+          <em class="italic font-normal">humanity,</em> not solely by
           <span
             class="img-glyph"
             style="background-image: url('assets/images/glyph-compassion.jpg');"
             aria-hidden="true"
           ></span>
-          ability to pay.
+          financial circumstances.
         </p>
+
+        <p class="editorial-copy mission-subcopy">
+          Access to essential healthcare should not depend solely on financial circumstances. The institution is committed to reducing the financial burden of medical treatment by providing quality services at affordable rates.
+        </p>
+
+        <div class="principles-grid">
+          <div>
+            <span class="caps-tracked" style="color: var(--accent);">Principle 01</span>
+            <h3 class="principle-item-title">Quality Healthcare</h3>
+          </div>
+          <div>
+            <span class="caps-tracked" style="color: var(--accent);">Principle 02</span>
+            <h3 class="principle-item-title">Minimum Treatment Cost</h3>
+          </div>
+          <div>
+            <span class="caps-tracked" style="color: var(--accent);">Principle 03</span>
+            <h3 class="principle-item-title">Human Welfare</h3>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="care" class="section-pad">
+    <section id="healthcare" class="section-pad">
       <div class="section-container">
         <div class="section-header-block fade-up">
-          <p class="caps-tracked eyebrow">02 — OUR CARE</p>
+          <p class="caps-tracked eyebrow">03 — OUR HEALTHCARE CENTRES</p>
           <h2 class="section-heading">
-            Quality Treatment.<br />
-            <em class="italic font-normal">Accessible Care.</em>
+            Two Specialist Centres.<br />
+            <em class="italic font-normal">One Humanitarian Ethos.</em>
           </h2>
         </div>
 
@@ -247,7 +323,7 @@
             <div class="editorial-photo-wrap aspect-4-3">
               <img
                 src="assets/images/care-dialysis-main.jpg"
-                alt="Quiet clinical hemodialysis station bathed in calm morning window light"
+                alt="Clinical hemodialysis station representative of specialist renal care"
                 loading="lazy"
                 decoding="async"
                 class="editorial-photo"
@@ -257,7 +333,7 @@
             <div data-parallax="0.06" class="floating-frame floating-frame--bl">
               <img
                 src="assets/images/care-dialysis-detail-1.jpg"
-                alt="Clinical dialysis monitoring gauge and sterile fluid lines"
+                alt="Hemodialysis monitoring console and sterile fluid lines"
                 loading="lazy"
                 decoding="async"
                 class="editorial-photo"
@@ -267,7 +343,7 @@
             <div data-parallax="-0.07" class="floating-frame floating-frame--tr">
               <img
                 src="assets/images/care-dialysis-detail-2.jpg"
-                alt="Physician reviewing patient treatment notes beside window light"
+                alt="Clinician reviewing patient treatment notes"
                 loading="lazy"
                 decoding="async"
                 class="editorial-photo"
@@ -276,11 +352,26 @@
           </div>
 
           <div class="fade-up" data-scroll-depth="0.04" style="transition-delay: 140ms;">
-            <h3 class="sub-heading">Affordable Dialysis</h3>
+            <p class="caps-tracked centre-kicker">SPECIALIST RENAL CARE</p>
+            <h3 class="sub-heading">Life-Sustaining Care, Made Accessible.</h3>
             <div class="rule-top">
               <p class="editorial-copy">
-                Essential hemodialysis treatment designed to reduce the financial burden of recurring healthcare expenses.
+                Dr. L.M. Singhvi Dialysis Centre provides hemodialysis using modern equipment under the supervision of experienced specialist doctors. Treatment is offered for a minimal financial contribution, described in the institution’s brochure as being provided below cost.
               </p>
+
+              <details class="service-accordion">
+                <summary class="service-summary">
+                  <span class="caps-tracked">Explore Dialysis Facilities (5)</span>
+                  <span class="service-summary-plus" aria-hidden="true">+</span>
+                </summary>
+                <ul class="service-list">
+                  <li>Specialist-supervised hemodialysis.</li>
+                  <li>Modern dialysis equipment.</li>
+                  <li>Ultrafiltration for excess fluid removal.</li>
+                  <li>Affordable treatment.</li>
+                  <li>Experienced medical professionals.</li>
+                </ul>
+              </details>
             </div>
           </div>
         </div>
@@ -289,8 +380,8 @@
           <div class="care-media fade-up tilt-3d-stage" data-scroll-3d>
             <div class="editorial-photo-wrap tilt-3d-card aspect-4-3" data-tilt-3d data-tilt-max="6">
               <img
-                src="assets/images/care-barrier-main.jpg"
-                alt="Compassionate medical consultation with a patient family in soft natural light"
+                src="assets/images/hospital-clinical-ot.jpg"
+                alt="Ophthalmic surgical team operating inside Dr. L.M. Singhvi Eye Hospital modular theatre"
                 loading="lazy"
                 decoding="async"
                 class="editorial-photo"
@@ -299,11 +390,30 @@
           </div>
 
           <div class="care-copy fade-up" data-scroll-depth="0.04" style="transition-delay: 140ms;">
-            <h3 class="sub-heading">Care Beyond Financial Barriers</h3>
+            <p class="caps-tracked centre-kicker">SPECIALIST OPHTHALMIC CARE</p>
+            <h3 class="sub-heading">Restoring Vision. Restoring Independence.</h3>
             <div class="rule-top">
               <p class="editorial-copy">
-                Free and subsidized treatment for eligible patients experiencing financial hardship.
+                Operated by Chakshu Chikitsa Sewa Samiti, Chandi Hall, Jodhpur, Dr. L.M. Singhvi Eye Hospital provides comprehensive ophthalmic examinations, advanced diagnostic facilities and surgical treatment at affordable rates.
               </p>
+
+              <details class="service-accordion">
+                <summary class="service-summary">
+                  <span class="caps-tracked">Explore Eye Hospital Facilities (9)</span>
+                  <span class="service-summary-plus" aria-hidden="true">+</span>
+                </summary>
+                <ul class="service-list">
+                  <li>Comprehensive eye examinations.</li>
+                  <li>Modular operation theatre.</li>
+                  <li>Phacoemulsification cataract surgery.</li>
+                  <li>Intraocular lens implantation.</li>
+                  <li>OCT and perimetry diagnostics.</li>
+                  <li>Retinal examinations and treatment.</li>
+                  <li>Glaucoma care.</li>
+                  <li>Ophthalmic laser treatment.</li>
+                  <li>Treatment for squint, pterygium and tear-duct conditions.</li>
+                </ul>
+              </details>
             </div>
           </div>
         </div>
@@ -313,52 +423,34 @@
     <section class="section-pad section-border-top">
       <div class="section-container">
         <div class="section-header-block fade-up">
-          <p class="caps-tracked eyebrow">03 — ACCESSIBLE HEALTHCARE</p>
+          <p class="caps-tracked eyebrow">04 — TECHNOLOGY &amp; INFRASTRUCTURE</p>
           <h2 class="section-heading">
-            Different Circumstances.<br />
-            <em class="italic font-normal">Equal Dignity.</em>
+            Dedicated Clinical <em class="italic font-normal">Infrastructure.</em>
           </h2>
         </div>
 
-        <div class="programme-grid">
-          <article class="programme-panel tilt-3d-card fade-up" data-tilt-3d data-tilt-max="5" style="transition-delay: 0ms">
-            <div>
-              <span class="caps-tracked panel-tag">Standard Access</span>
-              <h3 class="sub-heading">Affordable Dialysis</h3>
-              <p class="editorial-copy">
-                Accessible treatment rates for patients requiring regular dialysis.
-              </p>
-            </div>
-            <div class="panel-footer">
-              <span class="caps-tracked">Regular Care Support</span>
-            </div>
-          </article>
+        <div class="tech-grid fade-up">
+          <div class="tech-col">
+            <p class="caps-tracked" style="color: var(--accent);">Renal Care Unit</p>
+            <h3 class="sub-heading" style="margin-top: 0.5rem;">Dialysis Centre</h3>
+            <ul class="tech-list">
+              <li>Modern hemodialysis systems</li>
+              <li>Ultrafiltration technology</li>
+              <li>Specialist-supervised clinical care</li>
+            </ul>
+          </div>
 
-          <article class="programme-panel programme-panel--featured tilt-3d-card fade-up" data-tilt-3d data-tilt-max="6" style="transition-delay: 150ms">
-            <div>
-              <span class="caps-tracked panel-badge">CHARITABLE CARE</span>
-              <h3 class="sub-heading">Fully Free Dialysis</h3>
-              <p class="editorial-copy">
-                Charitable assistance for eligible patients facing severe financial hardship.
-              </p>
-            </div>
-            <div class="panel-footer">
-              <span class="caps-tracked">Full Charitable Waiver</span>
-            </div>
-          </article>
-
-          <article class="programme-panel tilt-3d-card fade-up" data-tilt-3d data-tilt-max="5" style="transition-delay: 300ms">
-            <div>
-              <span class="caps-tracked panel-tag">Partial Support</span>
-              <h3 class="sub-heading">Subsidized Dialysis</h3>
-              <p class="editorial-copy">
-                Financial support for families able to contribute a portion of their treatment costs.
-              </p>
-            </div>
-            <div class="panel-footer">
-              <span class="caps-tracked">Shared Assistance</span>
-            </div>
-          </article>
+          <div class="tech-col">
+            <p class="caps-tracked" style="color: var(--accent);">Ophthalmic Unit</p>
+            <h3 class="sub-heading" style="margin-top: 0.5rem;">Eye Hospital</h3>
+            <ul class="tech-list">
+              <li>Modular operation theatre</li>
+              <li>Phacoemulsification equipment</li>
+              <li>OCT imaging</li>
+              <li>Perimetry</li>
+              <li>Ophthalmic laser equipment</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -366,7 +458,7 @@
     <section id="impact" class="section-pad section-border-top">
       <div class="section-container">
         <div class="section-header-block fade-up">
-          <p class="caps-tracked eyebrow">04 — OUR IMPACT</p>
+          <p class="caps-tracked eyebrow">05 — OUR IMPACT</p>
           <h2 class="section-heading">
             Every Number<br />
             <em class="italic font-normal">Represents a Life.</em>
@@ -379,35 +471,90 @@
           <div class="impact-ledger">
             <article class="impact-pillar tilt-3d-card" data-tilt-3d data-tilt-max="4">
               <div>
-                <span class="caps-tracked" style="color: var(--text-muted);">Continuity</span>
+                <span class="caps-tracked" style="color: var(--text-muted);">Renal Care</span>
                 <h3 class="impact-pillar-title">Sustained Dialysis</h3>
               </div>
-              <p class="editorial-copy">Predictable hemodialysis reducing recurring family strain.</p>
+              <p class="editorial-copy">Below-cost hemodialysis designed to ease recurring family burden.</p>
             </article>
 
             <article class="impact-pillar tilt-3d-card" data-tilt-3d data-tilt-max="4">
               <div>
-                <span class="caps-tracked" style="color: var(--text-muted);">Dignity</span>
-                <h3 class="impact-pillar-title">Charitable Waivers</h3>
+                <span class="caps-tracked" style="color: var(--text-muted);">Ophthalmic Care</span>
+                <h3 class="impact-pillar-title">Chandi Hall Legacy</h3>
               </div>
-              <p class="editorial-copy">Free assistance ensuring hardship never interrupts care.</p>
-            </article>
-
-            <article class="impact-pillar tilt-3d-card" data-tilt-3d data-tilt-max="4">
-              <div>
-                <span class="caps-tracked" style="color: var(--text-muted);">Equity</span>
-                <h3 class="impact-pillar-title">Subsidized Access</h3>
-              </div>
-              <p class="editorial-copy">Proportionate relief for partially contributing families.</p>
+              <p class="editorial-copy">Operated by Chakshu Chikitsa Sewa Samiti at accessible rates.</p>
             </article>
 
             <article class="impact-pillar tilt-3d-card" data-tilt-3d data-tilt-max="4">
               <div>
                 <span class="caps-tracked" style="color: var(--text-muted);">Accountability</span>
-                <h3 class="impact-pillar-title">PM-JAY Empanelled</h3>
+                <h3 class="impact-pillar-title">Verified Statistics</h3>
               </div>
-              <p class="editorial-copy">Public welfare care in Shastri Nagar, Jodhpur.</p>
+              <p class="editorial-copy">Numerical counts are published solely from audited trust records.</p>
             </article>
+
+            <article class="impact-pillar tilt-3d-card" data-tilt-3d data-tilt-max="4">
+              <div>
+                <span class="caps-tracked" style="color: var(--text-muted);">Ethos</span>
+                <h3 class="impact-pillar-title">Service Above All</h3>
+              </div>
+              <p class="editorial-copy">Institutional stewardship serving Jodhpur and western Rajasthan.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust" class="section-pad section-border-top">
+      <div class="section-container">
+        <div class="section-header-block fade-up">
+          <p class="caps-tracked eyebrow">06 — THE PEOPLE BEHIND THE MISSION</p>
+          <h2 class="section-heading">
+            United by a Purpose<br />
+            <em class="italic font-normal">to Serve.</em>
+          </h2>
+        </div>
+
+        <div class="trust-leadership-grid fade-up">
+          <article class="trust-leader-card tilt-3d-card" data-tilt-3d data-tilt-max="4">
+            <span class="caps-tracked" style="color: var(--accent);">Chairman</span>
+            <h3 class="trust-leader-name">Dr. Abhishek Manu Singhvi</h3>
+          </article>
+
+          <article class="trust-leader-card tilt-3d-card" data-tilt-3d data-tilt-max="4">
+            <span class="caps-tracked" style="color: var(--accent);">Managing Trustee</span>
+            <h3 class="trust-leader-name">Dr. K.N. Bhandari</h3>
+          </article>
+        </div>
+
+        <div class="trust-members-grid fade-up" aria-label="Board of Trustees">
+          <div class="trust-member-item">
+            <span class="caps-tracked" style="color: var(--text-muted);">Trustee</span>
+            <p class="trust-member-name">Dr. Narendra Singh Bhandari</p>
+          </div>
+          <div class="trust-member-item">
+            <span class="caps-tracked" style="color: var(--text-muted);">Trustee</span>
+            <p class="trust-member-name">Smt. Kamla Singhvi</p>
+          </div>
+          <div class="trust-member-item">
+            <span class="caps-tracked" style="color: var(--text-muted);">Trustee</span>
+            <p class="trust-member-name">Shri Sumer Singh Rajpurohit</p>
+          </div>
+          <div class="trust-member-item">
+            <span class="caps-tracked" style="color: var(--text-muted);">Trustee</span>
+            <p class="trust-member-name">Smt. Anita Singhvi</p>
+          </div>
+          <div class="trust-member-item">
+            <span class="caps-tracked" style="color: var(--text-muted);">Trustee</span>
+            <p class="trust-member-name">Shri Devendra Mehta</p>
+          </div>
+          <div class="trust-member-item">
+            <span class="caps-tracked" style="color: var(--text-muted);">Trustee</span>
+            <p class="trust-member-name">Shri Gulab Mal Singhvi</p>
+          </div>
+          <div class="trust-member-item">
+            <span class="caps-tracked" style="color: var(--text-muted);">Trustee</span>
+            <p class="trust-member-name">Avishkar Manu Singhvi</p>
           </div>
         </div>
       </div>
@@ -416,7 +563,106 @@
     <section class="section-pad section-border-top">
       <div class="section-container">
         <div class="section-header-block fade-up">
-          <p class="caps-tracked eyebrow">05 — INSIDE OUR HOSPITAL</p>
+          <p class="caps-tracked eyebrow">07 — SUPPORT OUR MISSION</p>
+          <h2 class="section-heading">
+            Your Contribution.<br />
+            <em class="italic font-normal">Someone’s Hope.</em>
+          </h2>
+          <p class="editorial-copy" style="margin-top: 1.5rem;">
+            Support the institution’s mission of making quality healthcare accessible and affordable for patients facing financial hardship.
+          </p>
+        </div>
+
+        <div class="programme-grid">
+          <article class="programme-panel tilt-3d-card fade-up" data-tilt-3d data-tilt-max="5" style="transition-delay: 0ms">
+            <div>
+              <span class="caps-tracked panel-tag">Institutional Patronage</span>
+              <p class="contribution-amount">₹11,00,000</p>
+              <h3 class="sub-heading">Patron</h3>
+              <p class="editorial-copy">
+                Enduring institutional contribution supporting clinical infrastructure and affordable dialysis and ophthalmic services.
+              </p>
+            </div>
+            <div class="panel-footer">
+              <span class="caps-tracked">Brochure Category</span>
+            </div>
+          </article>
+
+          <article class="programme-panel programme-panel--featured tilt-3d-card fade-up" data-tilt-3d data-tilt-max="6" style="transition-delay: 150ms">
+            <div>
+              <span class="caps-tracked panel-badge">CHARITABLE SUPPORT</span>
+              <p class="contribution-amount">₹5,00,000</p>
+              <h3 class="sub-heading">Lifetime Member</h3>
+              <p class="editorial-copy">
+                Lifetime philanthropic partnership dedicated to sustaining below-cost treatment access for families in need.
+              </p>
+            </div>
+            <div class="panel-footer">
+              <span class="caps-tracked">Lifetime Association</span>
+            </div>
+          </article>
+
+          <article class="programme-panel tilt-3d-card fade-up" data-tilt-3d data-tilt-max="5" style="transition-delay: 300ms">
+            <div>
+              <span class="caps-tracked panel-tag">Philanthropic Membership</span>
+              <p class="contribution-amount">₹1,50,000</p>
+              <h3 class="sub-heading">Honorary Member</h3>
+              <p class="editorial-copy">
+                Institutional contribution enabling recurring subsidies across dialysis and community eye-care programmes.
+              </p>
+            </div>
+            <div class="panel-footer">
+              <span class="caps-tracked">Brochure Category</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="donation-enquiry-row fade-up">
+          <p class="editorial-copy">
+            General donations and charitable enquiries may be addressed directly to the trust administrative office prior to remittance.
+          </p>
+          <a
+            href="mailto:lmsmscjod@gmail.com?subject=Charitable%20Contribution%20Enquiry%20%E2%80%94%20Dr.%20L.M.%20Singhvi%20Manav%20Sewa%20Kendra"
+            class="editorial-link-pill caps-tracked"
+          >
+            <span>General Donation Enquiry</span>
+            <iconify-icon icon="ph:arrow-up-right-light" width="16" height="16" aria-hidden="true"></iconify-icon>
+          </a>
+        </div>
+
+        <details id="banking-details-panel" class="banking-panel hidden">
+          <summary class="service-summary">
+            <span class="caps-tracked">Institutional Banking Details</span>
+            <span class="service-summary-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="banking-grid">
+            <div>
+              <span class="caps-tracked" style="color: var(--text-muted);">Account Name</span>
+              <p id="bank-account-name" class="editorial-copy" style="color: var(--text-main); margin-top: 0.35rem;"></p>
+            </div>
+            <div>
+              <span class="caps-tracked" style="color: var(--text-muted);">Bank</span>
+              <p id="bank-institution" class="editorial-copy" style="color: var(--text-main); margin-top: 0.35rem;"></p>
+            </div>
+            <div>
+              <span class="caps-tracked" style="color: var(--text-muted);">Account Number</span>
+              <p id="bank-account-number" class="editorial-copy" style="color: var(--text-main); margin-top: 0.35rem;"></p>
+              <button type="button" class="copy-btn caps-tracked" data-copy-target="bank-account-number">Copy Account</button>
+            </div>
+            <div>
+              <span class="caps-tracked" style="color: var(--text-muted);">IFSC Code</span>
+              <p id="bank-ifsc" class="editorial-copy" style="color: var(--text-main); margin-top: 0.35rem;"></p>
+              <button type="button" class="copy-btn caps-tracked" data-copy-target="bank-ifsc">Copy IFSC</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section-pad section-border-top">
+      <div class="section-container">
+        <div class="section-header-block fade-up">
+          <p class="caps-tracked eyebrow">08 — INSIDE OUR HOSPITAL</p>
           <h2 class="section-heading">A Space Dedicated to Care.</h2>
         </div>
 
@@ -424,7 +670,7 @@
           <figure class="masonry-tile tilt-3d-card editorial-photo-wrap fade-up" data-slot="infrastructure" data-tilt-3d data-tilt-max="4">
             <img
               src="assets/images/hospital-lobby.jpg"
-              alt="Reception and waiting hall at Dr. L.M. Singhvi Hospital, Jodhpur"
+              alt="Reception and waiting area at Dr. L.M. Singhvi Manav Sewa Kendra, Jodhpur"
               loading="lazy"
               decoding="async"
               class="editorial-photo"
@@ -434,17 +680,17 @@
           <figure class="masonry-tile tilt-3d-card editorial-photo-wrap fade-up" data-slot="community-event" data-tilt-3d data-tilt-max="4" style="transition-delay: 80ms;">
             <img
               src="assets/images/hospital-community-event.jpg"
-              alt="Hospital leadership and staff at an institutional recognition programme"
+              alt="Hospital leadership and staff at an institutional service programme"
               loading="lazy"
               decoding="async"
               class="editorial-photo"
             />
           </figure>
 
-          <figure class="masonry-tile tilt-3d-card editorial-photo-wrap fade-up" data-slot="clinical-environment" data-tilt-3d data-tilt-max="4" style="transition-delay: 140ms;">
+          <figure class="masonry-tile tilt-3d-card editorial-photo-wrap fade-up" data-slot="clinical-consultation" data-tilt-3d data-tilt-max="4" style="transition-delay: 140ms;">
             <img
-              src="assets/images/hospital-clinical-ot.jpg"
-              alt="Surgical and clinical team operating inside the modular operation theatre"
+              src="assets/images/care-barrier-main.jpg"
+              alt="Medical consultation guiding families through care options"
               loading="lazy"
               decoding="async"
               class="editorial-photo"
@@ -493,40 +739,58 @@
             <em class="italic font-normal">Restoring Hope.</em>
           </h2>
           <p class="contact-forest-copy">
-            Dr. L.M. Singhvi Hospital is committed to making essential healthcare more accessible to patients and families facing financial hardship.
+            Dr. L.M. Singhvi Manav Sewa Kendra is dedicated to providing specialist renal and ophthalmic care at affordable rates in Jodhpur, guided by <span class="font-devanagari" lang="hi">सेवा ही सर्वोपरि</span> — Service Above All.
           </p>
         </div>
 
         <div class="fade-up" style="transition-delay: 140ms;">
           <div class="contact-row">
-            <p class="caps-tracked contact-label">Hospital</p>
-            <p class="font-serif-editorial contact-institution">Dr. L.M. Singhvi Hospital</p>
-          </div>
-
-          <div class="contact-row">
-            <p class="caps-tracked contact-label">Address</p>
-            <p class="contact-value">
-              Near RSEB Colony, Shastri Nagar Circle, Jodhpur, Rajasthan – 342003
+            <p class="caps-tracked contact-label">Institution</p>
+            <p class="font-serif-editorial contact-institution">Dr. L.M. Singhvi Manav Sewa Kendra</p>
+            <p class="contact-value" style="margin-top: 0.35rem; color: rgba(245, 241, 235, 0.78);">
+              Jodhpur, Rajasthan, India
             </p>
           </div>
 
           <div class="contact-row">
-            <p class="caps-tracked contact-label">Contact Number</p>
+            <p class="caps-tracked contact-label">Telephone Enquiries</p>
             <div class="contact-phones">
-              <a href="tel:+912912621356" class="hover:underline underline-offset-4">+91 291 262 1356</a>
-              <a href="tel:+912912625438" class="hover:underline underline-offset-4">+91 291 262 5438</a>
+              <span>Administrative Office: <a href="tel:02912620061" class="hover:underline underline-offset-4">0291-2620061</a></span>
+              <span>Managing Trustee: <a href="tel:+919829021400" class="hover:underline underline-offset-4">+91 9829021400</a></span>
             </div>
           </div>
 
           <div class="contact-row">
-            <p class="caps-tracked contact-label">Patient Enquiry</p>
+            <p class="caps-tracked contact-label">Dialysis Centre Email</p>
             <a
-              href="mailto:ccssjod@gmail.com?subject=Patient%20Enquiry%20%E2%80%94%20Dr.%20L.M.%20Singhvi%20Hospital"
+              href="mailto:lmsmscjod@gmail.com?subject=Dialysis%20Enquiry%20%E2%80%94%20Dr.%20L.M.%20Singhvi%20Manav%20Sewa%20Kendra"
               class="contact-email-link"
             >
-              <span>ccssjod@gmail.com</span>
+              <span>lmsmscjod@gmail.com</span>
               <iconify-icon icon="ph:arrow-up-right-light" width="18" height="18" aria-hidden="true"></iconify-icon>
             </a>
+          </div>
+
+          <div class="contact-row">
+            <p class="caps-tracked contact-label">Eye Hospital</p>
+            <div class="contact-phones">
+              <a
+                href="mailto:ccssjod@gmail.com?subject=Eye%20Hospital%20Enquiry%20%E2%80%94%20Dr.%20L.M.%20Singhvi%20Eye%20Hospital"
+                class="contact-email-link"
+              >
+                <span>ccssjod@gmail.com</span>
+                <iconify-icon icon="ph:arrow-up-right-light" width="18" height="18" aria-hidden="true"></iconify-icon>
+              </a>
+              <a
+                href="https://eyehospitalchandihall.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-email-link"
+              >
+                <span>eyehospitalchandihall.com</span>
+                <iconify-icon icon="ph:arrow-up-right-light" width="18" height="18" aria-hidden="true"></iconify-icon>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -536,17 +800,19 @@
   <footer class="site-footer section-border-top">
     <div class="site-footer-inner">
       <div>
-        <span class="font-serif-editorial footer-brand">Dr. L.M. Singhvi Hospital</span>
+        <span class="font-serif-editorial footer-brand">Dr. L.M. Singhvi Manav Sewa Kendra</span>
         <span class="footer-sep">·</span>
         <span>Jodhpur, Rajasthan, India</span>
         <span class="footer-sep">·</span>
-        <em class="font-serif-editorial italic text-sm">Healthcare with Humanity.</em>
+        <span class="font-devanagari" lang="hi">सेवा ही सर्वोपरि</span>
+        <span class="footer-sep">·</span>
+        <em class="font-serif-editorial italic text-sm">Service Above All.</em>
       </div>
 
       <div class="footer-meta">
-        <a href="tel:+912912621356" class="hover:underline underline-offset-4">+91 291 262 1356</a>
+        <a href="tel:02912620061" class="hover:underline underline-offset-4">0291-2620061</a>
         <span>·</span>
-        <span>&copy; 2026 Dr. L.M. Singhvi Hospital</span>
+        <span>&copy; 2026 Dr. L.M. Singhvi Manav Sewa Kendra</span>
       </div>
     </div>
   </footer>
@@ -556,7 +822,7 @@
     href="#"
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="Message hospital on WhatsApp"
+    aria-label="Message institution on WhatsApp"
     class="hidden mobile-wa-btn"
   >
     <iconify-icon icon="ph:whatsapp-logo-light" width="22" height="22" aria-hidden="true"></iconify-icon>

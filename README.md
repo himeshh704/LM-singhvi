@@ -1,43 +1,21 @@
-# Dr. L.M. Singhvi Hospital — Institutional Website
+# Dr. L.M. Singhvi Manav Sewa Kendra — Institutional Website
 
-A cinematic, single-page institutional website for **Dr. L.M. Singhvi Hospital, Jodhpur, Rajasthan**, inspired by the Monte Filmes editorial documentary design system and built with zero framework bloat.
+**सेवा ही सर्वोपरि · Service Above All.**  
+Jodhpur, Rajasthan, India
+
+Single-page institutional website showcasing **Dr. L.M. Singhvi Manav Sewa Kendra**, encompassing **Dr. L.M. Singhvi Dialysis Centre** and **Dr. L.M. Singhvi Eye Hospital** (operated by *Chakshu Chikitsa Sewa Samiti, Chandi Hall, Jodhpur*).
 
 ## Stack
-- HTML5 (semantic sections, WCAG-conscious landmark & contrast structure)
-- Tailwind CSS CDN + Custom CSS (`css/styles.css`)
-- Vanilla JavaScript (`js/main.js`) + Intersection Observer API
-- Iconify (minimal usage)
-- Google Fonts: `Cormorant Garamond` & `Inter`
+- HTML5, Tailwind CSS CDN, Custom CSS (`css/styles.css`), Vanilla JavaScript (`js/main.js`)
+- Google Fonts: `Cormorant Garamond`, `Inter`, and `Noto Serif Devanagari`
+- Iconify + Intersection Observer API + Pure CSS/JS 3D Parallax
 
-## Directory Structure
-```text
-dr-lm-singhvi-hospital/
-├── index.html                  # Complete single-page editorial experience
-├── css/
-│   └── styles.css              # Design tokens, dark/light themes, film grain, reveal motion
-├── js/
-│   ├── content-db.js           # Client-side mirror of data/content.json (file:// safe)
-│   └── main.js                 # Theme persistence, Intersection Observer, count-up, DB hydration
-├── data/
-│   └── content.json            # Structured institutional content & impact metrics database
-├── assets/
-│   └── images/
-│       ├── hospital-exterior.jpg         # Official exterior photo (eyehospitaljodhpur.com)
-│       ├── hospital-lobby.jpg            # Official reception hall photo (eyehospitaljodhpur.com)
-│       ├── hospital-clinical-ot.jpg      # Official OT clinical team photo (eyehospitaljodhpur.com)
-│       ├── hospital-medical-staff.jpg    # Official medical staff photo (eyehospitaljodhpur.com)
-│       ├── hospital-community-assembly.jpg
-│       ├── hospital-community-event.jpg
-│       ├── hospital-training.jpg
-│       ├── dr-lm-singhvi-portrait.jpg    # 4:5 archival portrait (Wikimedia Commons / PIB 2006)
-│       ├── glyph-care.jpg
-│       ├── glyph-compassion.jpg
-│       └── care-*.jpg
-├── RESEARCH_REPORT.md          # Verified public records & biography sources
-└── PENDING_VERIFICATION.md     # Unverified statistics, WhatsApp, & photo replacement checklist
-```
-
-## Content & Verification Workflow
-1. Verified clinical statistics can be entered into `data/content.json` (`impact.metrics[]`, setting `"verified": true` and a numeric `"value"`) and mirrored in `js/content-db.js`. When verified numbers exist, Section 04 automatically displays the editorial count-up grid.
-2. Verified WhatsApp contact can be entered in `contact.whatsappNumber` to automatically activate the mobile-only floating WhatsApp button.
-3. Hospital exterior, interior, staff, and community photographs are sourced from `eyehospitaljodhpur.com`, and Dr. L.M. Singhvi's archival portrait is sourced from Wikimedia Commons (PIB 2006). Dialysis-specific care frames (`care-*.jpg`) remain ready to swap when site-specific hemodialysis photographs are provided.
+## Project Files
+- `index.html` — Single-page editorial website
+- `css/styles.css` — Dark (`#0E0E0C`) & Light (`#F5F1EB`) themes, typography, expandable panels, 3D spatial styling
+- `js/main.js` — Theme persistence, smooth quintic scrolling, IntersectionObserver reveals, 3D tilt & orbital lattice, expandable panels, database hydration
+- `data/content.json` & `js/content-db.js` — Structured institutional data, unverified impact fields (`null`), and internal banking store (`verified: false`)
+- `RESEARCH.md` — Institutional & historical research notes
+- `CONTENT.md` — Section-by-section editorial copy inventory
+- `BROCHURE_REFERENCE.md` — Brochure-extracted records & photograph mapping
+- `PENDING_VERIFICATION.md` — Administrative confirmation & media checklist
