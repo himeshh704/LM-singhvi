@@ -64,6 +64,11 @@
     }
   </script>
 
+  <!-- Top scroll progress hairline -->
+  <div class="scroll-progress-bar" aria-hidden="true">
+    <div class="scroll-progress-fill"></div>
+  </div>
+
   <!-- Subtle fixed 35mm documentary grain -->
   <div class="film-grain" aria-hidden="true"></div>
 
@@ -94,29 +99,39 @@
         id="theme-toggle"
         type="button"
         aria-pressed="false"
-        aria-label="Switch to light editorial mode (F/1.4)"
-        class="aperture-toggle rounded-full px-2.5 sm:px-3 py-1 flex items-center gap-1.5 text-[10px] sm:text-[11px] tracking-[0.12em] uppercase shrink-0 cursor-pointer"
+        aria-label="Switch to light brightness mode"
+        title="Toggle light and dark theme"
+        class="theme-icon-toggle"
       >
-        <span id="aperture-value" class="font-medium">F/2.8</span>
-        <span class="theme-mode-extra" aria-hidden="true" style="color: var(--text-muted);">·</span>
-        <span id="theme-mode-label" class="theme-mode-extra" style="color: var(--text-muted);">Dark</span>
+        <span class="sr-only">Toggle Light or Dark Mode</span>
+        <!-- Brightness / Sun icon (visible in Light mode) -->
+        <svg class="theme-icon-svg icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <!-- Night / Moon icon (visible in Dark mode) -->
+        <svg class="theme-icon-svg icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
       </button>
     </nav>
   </header>
 
   <main>
     <!-- ===================================================================
-         SECTION ONE — CINEMATIC HERO
+         SECTION ONE — CINEMATIC 3D PARALLAX HERO
          =================================================================== -->
     <section id="home" class="hero-outer p-2 sm:p-4 md:p-6">
       <div class="hero-shell relative w-full rounded-3xl overflow-hidden bg-[#0E0E0C] text-[#F5F1EB] flex flex-col justify-end">
-        <img
-          src="assets/images/hospital-exterior.jpg"
-          alt="Exterior view of Dr. L.M. Singhvi Manav Sewa Kendra in Shastri Nagar, Jodhpur, Rajasthan"
-          class="hero-bg-image absolute inset-0 w-full h-full object-cover object-center scale-105"
-          decoding="sync"
-          fetchpriority="high"
-        />
+        <div class="hero-bg-layer">
+          <img
+            src="assets/images/hospital-exterior.jpg"
+            alt="Exterior view of Dr. L.M. Singhvi Manav Sewa Kendra in Shastri Nagar, Jodhpur, Rajasthan"
+            class="hero-bg-image w-full h-full object-cover object-center scale-105"
+            decoding="sync"
+            fetchpriority="high"
+          />
+        </div>
 
         <!-- Subtle documentary readability scrim -->
         <div
@@ -159,23 +174,25 @@
     <!-- ===================================================================
          SECTION TWO — ABOUT & LEGACY
          =================================================================== -->
-    <section id="legacy" class="section-pad py-24 sm:py-32 md:py-40 px-6 sm:px-10 md:px-16">
+    <section id="legacy" class="section-pad ambient-halo py-24 sm:py-32 md:py-40 px-6 sm:px-10 md:px-16">
       <div class="section-container legacy-grid grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <!-- Grayscale 4:5 Portrait -->
-        <div class="lg:col-span-5 fade-up">
-          <div class="editorial-photo-wrap portrait-box aspect-[4/5] w-full max-w-md mx-auto lg:mx-0">
-            <img
-              src="assets/images/dr-lm-singhvi-portrait.jpg"
-              alt="Archival portrait of Dr. Laxmi Mall Singhvi (1931–2007)"
-              loading="lazy"
-              decoding="async"
-              class="grayscale-photo w-full h-full object-cover object-top grayscale"
-            />
+        <!-- Grayscale 4:5 Portrait with 3D Tilt & Scroll Depth -->
+        <div class="lg:col-span-5 fade-up tilt-3d-stage" data-scroll-depth="-0.06">
+          <div class="portrait-box tilt-3d-card aspect-[4/5] w-full max-w-md mx-auto lg:mx-0" data-tilt-3d data-tilt-max="7">
+            <div class="portrait-inner">
+              <img
+                src="assets/images/dr-lm-singhvi-portrait.jpg"
+                alt="Archival portrait of Dr. Laxmi Mall Singhvi (1931–2007)"
+                loading="lazy"
+                decoding="async"
+                class="grayscale-photo w-full h-full object-cover object-top grayscale"
+              />
+            </div>
           </div>
         </div>
 
         <!-- Editorial Legacy Narrative -->
-        <div class="lg:col-span-7 flex flex-col justify-between fade-up" style="transition-delay: 120ms;">
+        <div class="lg:col-span-7 flex flex-col justify-between fade-up" data-scroll-depth="0.04" style="transition-delay: 120ms;">
           <div>
             <p class="caps-tracked mb-5" style="color: var(--text-muted); margin-bottom: 1.25rem;">
               01 — THE LEGACY
@@ -238,7 +255,7 @@
     <!-- ===================================================================
          SECTION FOUR — WHAT WE DO
          =================================================================== -->
-    <section id="care" class="section-pad py-24 sm:py-32 md:py-40 px-6 sm:px-10 md:px-16">
+    <section id="care" class="section-pad ambient-halo py-24 sm:py-32 md:py-40 px-6 sm:px-10 md:px-16">
       <div class="section-container">
         <div class="max-w-3xl mb-16 sm:mb-24 fade-up" style="max-width: 48rem; margin-bottom: 5rem;">
           <p class="caps-tracked mb-5" style="color: var(--text-muted); margin-bottom: 1.25rem;">
@@ -250,9 +267,9 @@
           </h2>
         </div>
 
-        <!-- Composition One: Affordable Dialysis (Main + 2 Floating Rotated Photos) -->
+        <!-- Composition One: Affordable Dialysis (Multi-Plane 3D Parallax Stage) -->
         <div class="care-composition care-grid grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-28 sm:mb-36" style="margin-bottom: 8rem;">
-          <div class="care-media care-media-stage lg:col-span-7 relative px-3 sm:px-6 lg:px-0 fade-up">
+          <div class="care-media care-media-stage lg:col-span-7 relative px-3 sm:px-6 lg:px-0 fade-up tilt-3d-card" data-tilt-3d data-tilt-max="5" data-scroll-3d>
             <div class="editorial-photo-wrap aspect-4-3 aspect-[4/3] w-full">
               <img
                 src="assets/images/care-dialysis-main.jpg"
@@ -263,9 +280,9 @@
               />
             </div>
 
-            <!-- Floating Bottom-Left Photo -->
+            <!-- Floating Bottom-Left Photo (Mid Z-Plane) -->
             <div
-              data-parallax="0.035"
+              data-parallax="0.06"
               class="floating-frame floating-frame--bl absolute -bottom-4 -left-1 sm:-bottom-6 sm:-left-6 -rotate-6 z-20 w-28 sm:w-40 md:w-44 aspect-[3/4] overflow-hidden"
             >
               <img
@@ -277,9 +294,9 @@
               />
             </div>
 
-            <!-- Floating Top-Right Photo -->
+            <!-- Floating Top-Right Photo (Front Z-Plane) -->
             <div
-              data-parallax="-0.035"
+              data-parallax="-0.07"
               class="floating-frame floating-frame--tr absolute -top-4 -right-1 sm:-top-6 sm:-right-6 rotate-3 z-20 w-28 sm:w-40 md:w-44 aspect-[3/4] overflow-hidden"
             >
               <img
@@ -292,7 +309,7 @@
             </div>
           </div>
 
-          <div class="care-copy lg:col-span-5 lg:pl-8 pt-6 lg:pt-0 fade-up" style="transition-delay: 140ms;">
+          <div class="care-copy lg:col-span-5 lg:pl-8 pt-6 lg:pt-0 fade-up" data-scroll-depth="0.04" style="transition-delay: 140ms;">
             <h3 class="font-serif-editorial text-3xl sm:text-4xl font-normal tracking-tight mb-5" style="margin: 0 0 1.25rem; font-size: 2.1rem; font-weight: 400;">
               Affordable Dialysis
             </h3>
@@ -304,10 +321,10 @@
           </div>
         </div>
 
-        <!-- Composition Two: Care Beyond Financial Barriers (Reversed on Desktop) -->
+        <!-- Composition Two: Care Beyond Financial Barriers (Reversed on Desktop + 3D Scroll Stage) -->
         <div class="care-composition care-grid care-grid--reversed grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div class="care-media lg:col-span-7 lg:order-2 fade-up">
-            <div class="editorial-photo-wrap aspect-4-3 aspect-[4/3] w-full">
+          <div class="care-media lg:col-span-7 lg:order-2 fade-up tilt-3d-stage" data-scroll-3d>
+            <div class="editorial-photo-wrap tilt-3d-card aspect-4-3 aspect-[4/3] w-full" data-tilt-3d data-tilt-max="6">
               <img
                 src="assets/images/care-barrier-main.jpg"
                 alt="Compassionate medical consultation with a patient family in soft natural light"
@@ -318,7 +335,7 @@
             </div>
           </div>
 
-          <div class="care-copy lg:col-span-5 lg:order-1 lg:pr-8 fade-up" style="transition-delay: 140ms;">
+          <div class="care-copy lg:col-span-5 lg:order-1 lg:pr-8 fade-up" data-scroll-depth="0.04" style="transition-delay: 140ms;">
             <h3 class="font-serif-editorial text-3xl sm:text-4xl font-normal tracking-tight mb-5" style="margin: 0 0 1.25rem; font-size: 2.1rem; font-weight: 400;">
               Care Beyond Financial Barriers
             </h3>
@@ -350,7 +367,9 @@
         <div class="programme-grid grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           <!-- Panel 1 -->
           <article
-            class="programme-panel fade-up p-8 sm:p-10 flex flex-col justify-between"
+            class="programme-panel tilt-3d-card fade-up p-8 sm:p-10 flex flex-col justify-between"
+            data-tilt-3d
+            data-tilt-max="5"
             style="transition-delay: 0ms"
           >
             <div>
@@ -369,7 +388,9 @@
 
           <!-- Panel 2 (Featured Center Panel) -->
           <article
-            class="programme-panel programme-panel--featured fade-up relative md:scale-105 z-10 p-8 sm:p-10 flex flex-col justify-between"
+            class="programme-panel programme-panel--featured tilt-3d-card fade-up relative md:scale-105 z-10 p-8 sm:p-10 flex flex-col justify-between"
+            data-tilt-3d
+            data-tilt-max="6"
             style="transition-delay: 150ms"
           >
             <div>
@@ -393,7 +414,9 @@
 
           <!-- Panel 3 -->
           <article
-            class="programme-panel fade-up p-8 sm:p-10 flex flex-col justify-between"
+            class="programme-panel tilt-3d-card fade-up p-8 sm:p-10 flex flex-col justify-between"
+            data-tilt-3d
+            data-tilt-max="5"
             style="transition-delay: 300ms"
           >
             <div>
@@ -455,7 +478,7 @@
         </div>
 
         <div class="masonry-grid columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
-          <figure class="masonry-tile break-inside-avoid editorial-photo-wrap fade-up" data-slot="infrastructure">
+          <figure class="masonry-tile tilt-3d-card break-inside-avoid editorial-photo-wrap fade-up" data-slot="infrastructure" data-tilt-3d data-tilt-max="4">
             <img
               src="assets/images/hospital-lobby.jpg"
               alt="Reception and waiting hall at Dr. L.M. Singhvi Hospital, Jodhpur"
@@ -465,7 +488,7 @@
             />
           </figure>
 
-          <figure class="masonry-tile break-inside-avoid editorial-photo-wrap fade-up" data-slot="community-event" style="transition-delay: 80ms;">
+          <figure class="masonry-tile tilt-3d-card break-inside-avoid editorial-photo-wrap fade-up" data-slot="community-event" data-tilt-3d data-tilt-max="4" style="transition-delay: 80ms;">
             <img
               src="assets/images/hospital-community-event.jpg"
               alt="Hospital leadership and staff at an institutional recognition programme"
@@ -475,7 +498,7 @@
             />
           </figure>
 
-          <figure class="masonry-tile break-inside-avoid editorial-photo-wrap fade-up" data-slot="clinical-environment" style="transition-delay: 140ms;">
+          <figure class="masonry-tile tilt-3d-card break-inside-avoid editorial-photo-wrap fade-up" data-slot="clinical-environment" data-tilt-3d data-tilt-max="4" style="transition-delay: 140ms;">
             <img
               src="assets/images/hospital-clinical-ot.jpg"
               alt="Surgical and clinical team operating inside the modular operation theatre"
@@ -485,7 +508,7 @@
             />
           </figure>
 
-          <figure class="masonry-tile break-inside-avoid editorial-photo-wrap fade-up" data-slot="medical-staff" style="transition-delay: 180ms;">
+          <figure class="masonry-tile tilt-3d-card break-inside-avoid editorial-photo-wrap fade-up" data-slot="medical-staff" data-tilt-3d data-tilt-max="4" style="transition-delay: 180ms;">
             <img
               src="assets/images/hospital-medical-staff.jpg"
               alt="Medical team and clinical equipment inside the hospital facility"
@@ -495,7 +518,7 @@
             />
           </figure>
 
-          <figure class="masonry-tile break-inside-avoid editorial-photo-wrap fade-up" data-slot="welfare" style="transition-delay: 220ms;">
+          <figure class="masonry-tile tilt-3d-card break-inside-avoid editorial-photo-wrap fade-up" data-slot="welfare" data-tilt-3d data-tilt-max="4" style="transition-delay: 220ms;">
             <img
               src="assets/images/hospital-community-assembly.jpg"
               alt="Community members gathered during an institutional welfare session"
@@ -505,7 +528,7 @@
             />
           </figure>
 
-          <figure class="masonry-tile break-inside-avoid editorial-photo-wrap fade-up" data-slot="training" style="transition-delay: 260ms;">
+          <figure class="masonry-tile tilt-3d-card break-inside-avoid editorial-photo-wrap fade-up" data-slot="training" data-tilt-3d data-tilt-max="4" style="transition-delay: 260ms;">
             <img
               src="assets/images/hospital-training.jpg"
               alt="Clinical orientation and patient-care training workshop at the hospital"
