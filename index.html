@@ -71,7 +71,7 @@
       <span class="nav-divider hidden md:inline-block" aria-hidden="true"></span>
 
       <a href="#home" data-section="home" class="nav-link is-active">Home</a>
-      <a href="#legacy" data-section="legacy" class="nav-link">Legacy</a>
+      <a href="#about" data-section="about" class="nav-link">About</a>
       <a href="#care" data-section="care" class="nav-link">Care</a>
       <a href="#impact" data-section="impact" class="nav-link">Impact</a>
       <a href="#contact" data-section="contact" class="nav-link">Contact</a>
@@ -144,43 +144,71 @@
       </div>
     </section>
 
-    <section id="legacy" class="section-pad">
-      <div class="section-container legacy-grid">
-        <div class="fade-up tilt-3d-stage" data-scroll-depth="-0.06">
-          <div class="portrait-box tilt-3d-card" data-tilt-3d data-tilt-max="7">
-            <div class="portrait-inner">
+    <section id="about" class="section-pad">
+      <div class="section-container about-grid">
+        <div class="spatial-deck-wrap fade-up" data-scroll-depth="-0.04">
+          <canvas id="orbit-3d-canvas" class="orbit-3d-canvas" aria-hidden="true"></canvas>
+
+          <div id="spatial-deck" class="spatial-deck">
+            <figure class="deck-card" data-card="0" data-pos="0">
               <img
-                src="assets/images/dr-lm-singhvi-portrait.jpg"
-                alt="Archival portrait of Dr. Laxmi Mall Singhvi (1931–2007)"
+                src="assets/images/hospital-lobby.jpg"
+                alt="Reception and waiting hall at Dr. L.M. Singhvi Hospital, Shastri Nagar"
                 loading="lazy"
                 decoding="async"
-                class="grayscale-photo"
               />
-            </div>
+            </figure>
+            <figure class="deck-card" data-card="1" data-pos="1">
+              <img
+                src="assets/images/hospital-clinical-ot.jpg"
+                alt="Surgical and clinical specialists inside the hospital modular theatre"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="deck-card" data-card="2" data-pos="2">
+              <img
+                src="assets/images/hospital-medical-staff.jpg"
+                alt="Medical care team and diagnostic instrumentation at the hospital"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+
+          <div class="deck-caption-bar" role="tablist" aria-label="Hospital spatial views">
+            <button type="button" class="deck-pill is-active" data-select-card="0">01 · Reception</button>
+            <button type="button" class="deck-pill" data-select-card="1">02 · Clinical Care</button>
+            <button type="button" class="deck-pill" data-select-card="2">03 · Medical Team</button>
           </div>
         </div>
 
         <div class="fade-up" data-scroll-depth="0.04" style="transition-delay: 120ms;">
-          <p class="caps-tracked eyebrow">01 — THE LEGACY</p>
+          <p class="caps-tracked eyebrow">01 — WHY OUR HOSPITAL</p>
 
           <h2 class="section-heading">
-            A Legacy of Service.<br />
-            <em class="italic font-normal">A Commitment to Humanity.</em>
+            Six Decades of Care.<br />
+            <em class="italic font-normal">Built on Trust.</em>
           </h2>
 
-          <div class="legacy-bio editorial-copy">
-            <p>
-              Dr. Laxmi Mall Singhvi (1931–2007) was a distinguished jurist, diplomat, parliamentarian and Padma Bhushan recipient from Jodhpur. India’s High Commissioner to the United Kingdom and a constitutional scholar, he championed human dignity and civic service.
-            </p>
-            <p>
-              Bearing his name in Jodhpur, this charitable institution honours his commitment to public welfare.
-            </p>
-          </div>
+          <div class="strength-list">
+            <button type="button" class="strength-item is-active" data-select-card="0">
+              <span class="caps-tracked strength-index">01</span>
+              <span class="strength-title">Charitable Heritage Since 1957</span>
+              <p class="strength-desc">Operated by Chakshu Chikitsa Sewa Samiti, serving Jodhpur and western Rajasthan non-profit.</p>
+            </button>
 
-          <div class="memoriam-block">
-            <p class="font-serif-editorial italic memoriam-kicker">In Memoriam</p>
-            <p class="font-serif-editorial memoriam-name">Dr. Laxmi Mall Singhvi</p>
-            <p class="caps-tracked memoriam-years">1931 — 2007</p>
+            <button type="button" class="strength-item" data-select-card="1">
+              <span class="caps-tracked strength-index">02</span>
+              <span class="strength-title">Central Shastri Nagar Access</span>
+              <p class="strength-desc">Positioned near MDM and AIIMS corridors for city and rural families.</p>
+            </button>
+
+            <button type="button" class="strength-item" data-select-card="2">
+              <span class="caps-tracked strength-index">03</span>
+              <span class="strength-title">Dialysis &amp; Hardship Waivers</span>
+              <p class="strength-desc">Accessible hemodialysis with PM-JAY welfare support and compassionate clinical teams.</p>
+            </button>
           </div>
         </div>
       </div>

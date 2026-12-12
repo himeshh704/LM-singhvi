@@ -84,12 +84,12 @@
         vec3 darkCol = mix(darkBase, darkForest, caustic * 0.45);
         darkCol += darkGold * (caustic * 0.12 + pointerGlow * 0.09);
 
-        // Light editorial parchment palette (#F5F1EB base with warm stone depth)
-        vec3 lightBase = vec3(0.961, 0.945, 0.922);
-        vec3 lightStone = vec3(0.910, 0.886, 0.851);
-        vec3 lightGold = vec3(0.72, 0.53, 0.08);
-        vec3 lightCol = mix(lightBase, lightStone, caustic * 0.65);
-        lightCol = mix(lightCol, lightGold, pointerGlow * 0.045);
+        // Light editorial parchment palette (#F5F1EB base with subtle warm stone depth)
+        vec3 lightBase = vec3(0.965, 0.949, 0.925);
+        vec3 lightStone = vec3(0.925, 0.906, 0.875);
+        vec3 lightGold = vec3(0.74, 0.56, 0.12);
+        vec3 lightCol = mix(lightBase, lightStone, caustic * 0.42);
+        lightCol = mix(lightCol, lightGold, pointerGlow * 0.04);
 
         vec3 col = mix(darkCol, lightCol, u_theme);
         gl_FragColor = vec4(col, 1.0);
@@ -161,7 +161,8 @@
         themeTarget = isLight ? 1 : 0;
       },
       render(timeSec, mouseNormX, mouseNormY, scrollNorm) {
-        themeCurrent = lerp(themeCurrent, themeTarget, 0.08);
+        themeCurrent = lerp(themeCurrent, themeTarget, 0.35);
+        if (Math.abs(themeCurrent - themeTarget) < 0.004) themeCurrent = themeTarget;
         gl.uniform2f(loc.res, canvas.width, canvas.height);
         gl.uniform1f(loc.time, timeSec);
         gl.uniform2f(loc.mouse, mouseNormX + 0.5, 0.5 - mouseNormY);
@@ -586,6 +587,163 @@
     }
   }
 
+  /* ------------------------------------------------------------------
+     Section 01 — Interactive 3D Spatial Card Deck & 3D Orbital Lattice
+  ------------------------------------------------------------------ */
+  function initSpatialShowcase() {
+    const deck = document.getElementById('spatial-deck');
+    const orbitCanvas = document.getElementById('orbit-3d-canvas');
+    if (!deck) return;
+
+    const cards = Array.from(deck.querySelectorAll('.deck-card'));
+    const triggers = Array.from(document.querySelectorAll('[data-select-card]'));
+    const pills = triggers.filter((el) => el.classList.contains('deck-pill'));
+    const strengths = triggers.filter((el) => el.classList.contains('strength-item'));
+
+    let activeIndex = 0;
+
+    function setActive(idx) {
+      activeIndex = ((idx % cards.length) + cards.length) % cards.length;
+      cards.forEach((card, i) => {
+        const pos = (i - activeIndex + cards.length) % cards.length;
+        card.setAttribute('data-pos', String(pos));
+      });
+      pills.forEach((p) => {
+        p.classList.toggle('is-active', Number(p.getAttribute('data-select-card')) === activeIndex);
+      });
+      strengths.forEach((s) => {
+        s.classList.toggle('is-active', Number(s.getAttribute('data-select-card')) === activeIndex);
+      });
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const cardIdx = Number(card.getAttribute('data-card'));
+        if (cardIdx === activeIndex) {
+          setActive(activeIndex + 1);
+        } else {
+          setActive(cardIdx);
+        }
+      });
+    });
+
+    triggers.forEach((btn) => {
+      const idx = Number(btn.getAttribute('data-select-card'));
+      btn.addEventListener('click', () => setActive(idx));
+      if (btn.classList.contains('strength-item') && !coarsePointer) {
+        btn.addEventListener('mouseenter', () => setActive(idx));
+      }
+    });
+
+    if (!reducedMotion && !coarsePointer) {
+      const wrap = deck.parentElement;
+      wrap?.addEventListener('pointermove', (e) => {
+        if (window.innerWidth < 768) return;
+        const rect = wrap.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        deck.style.transform = `rotateX(${(-py * 12).toFixed(2)}deg) rotateY(${(px * 16).toFixed(2)}deg)`;
+      });
+      wrap?.addEventListener('pointerleave', () => {
+        deck.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    // 3D Geodesic Orbital Rings projected onto canvas behind the card deck
+    if (orbitCanvas && !reducedMotion) {
+      const ctx = orbitCanvas.getContext('2d');
+      if (ctx) {
+        let width = 0;
+        let height = 0;
+        let angle = 0;
+        let inView = false;
+        let raf = null;
+
+        function resizeOrbit() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          const rect = orbitCanvas.getBoundingClientRect();
+          width = Math.max(1, Math.floor(rect.width * dpr));
+          height = Math.max(1, Math.floor(rect.height * dpr));
+          if (orbitCanvas.width !== width || orbitCanvas.height !== height) {
+            orbitCanvas.width = width;
+            orbitCanvas.height = height;
+          }
+        }
+
+        function drawRing(radius, tiltX, tiltY, spin, strokeStyle, lineWidth) {
+          const steps = 64;
+          const cx = width * 0.5;
+          const cy = height * 0.5;
+          const fov = Math.min(width, height) * 1.1;
+
+          ctx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const theta = (i / steps) * Math.PI * 2;
+            const x0 = Math.cos(theta) * radius;
+            const y0 = Math.sin(theta) * radius;
+            const z0 = 0;
+
+            // Rotate around Z (spin), then X (tiltX), then Y (tiltY)
+            const x1 = x0 * Math.cos(spin) - y0 * Math.sin(spin);
+            const y1 = x0 * Math.sin(spin) + y0 * Math.cos(spin);
+
+            const y2 = y1 * Math.cos(tiltX) - z0 * Math.sin(tiltX);
+            const z2 = y1 * Math.sin(tiltX) + z0 * Math.cos(tiltX);
+
+            const x3 = x1 * Math.cos(tiltY) + z2 * Math.sin(tiltY);
+            const z3 = -x1 * Math.sin(tiltY) + z2 * Math.cos(tiltY);
+
+            const scale = fov / (fov + z3 + radius * 0.4);
+            const px = cx + x3 * scale;
+            const py = cy + y2 * scale;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = strokeStyle;
+          ctx.lineWidth = lineWidth;
+          ctx.stroke();
+        }
+
+        function renderOrbit() {
+          raf = null;
+          if (!inView || document.hidden) return;
+          resizeOrbit();
+          ctx.clearRect(0, 0, width, height);
+
+          const isLight = document.body.classList.contains('theme-light');
+          const r = Math.min(width, height) * 0.46;
+          const scrollBias = (window.scrollY || 0) * 0.0018;
+          angle += 0.0055;
+
+          const goldLine = isLight ? 'rgba(184, 134, 11, 0.58)' : 'rgba(184, 134, 11, 0.52)';
+          const neutralLine = isLight ? 'rgba(26, 26, 26, 0.24)' : 'rgba(245, 241, 235, 0.22)';
+
+          drawRing(r, 0.95 + Math.sin(angle * 0.7) * 0.18, angle + scrollBias, angle * 0.4, goldLine, 1.65);
+          drawRing(r * 0.84, -0.75 + Math.cos(angle * 0.6) * 0.2, -angle * 0.8 + scrollBias, -angle * 0.3, neutralLine, 1.2);
+          drawRing(r * 1.14, 1.25, angle * 0.45 - scrollBias, angle * 0.2, neutralLine, 1.0);
+
+          raf = requestAnimationFrame(renderOrbit);
+        }
+
+        if ('IntersectionObserver' in window) {
+          const obs = new IntersectionObserver(
+            (entries) => {
+              inView = entries[0]?.isIntersecting || false;
+              if (inView && !raf) raf = requestAnimationFrame(renderOrbit);
+            },
+            { threshold: 0.05 }
+          );
+          obs.observe(orbitCanvas);
+        } else {
+          inView = true;
+          raf = requestAnimationFrame(renderOrbit);
+        }
+
+        window.addEventListener('resize', resizeOrbit, { passive: true });
+      }
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const webgl = createWebGLBackdrop();
     const director = initMotionDirector(webgl);
@@ -595,6 +753,7 @@
     });
     loadContentDatabase();
     initNavigationAndReveals();
+    initSpatialShowcase();
     initTiltCards();
   });
 })();
