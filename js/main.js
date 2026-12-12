@@ -1,7 +1,6 @@
 (function () {
   'use strict';
 
-  const THEME_KEY = 'lms-kendra-theme';
   const reducedMotion = Boolean(
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
@@ -11,48 +10,6 @@
 
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
   const lerp = (a, b, t) => a + (b - a) * t;
-
-  /* ------------------------------------------------------------------
-     Theme switcher (Default: White/Teal/Navy; Optional: Deep Navy)
-  ------------------------------------------------------------------ */
-  function initTheme() {
-    const toggleBtn = document.getElementById('theme-toggle');
-    let activeTheme = 'light';
-
-    try {
-      const stored = localStorage.getItem(THEME_KEY);
-      if (stored === 'dark' || stored === 'light') activeTheme = stored;
-    } catch (_) {
-      // Storage disabled
-    }
-
-    function apply(theme) {
-      const isDark = theme === 'dark';
-      document.body.classList.toggle('theme-dark', isDark);
-      if (toggleBtn) {
-        toggleBtn.setAttribute('aria-pressed', String(isDark));
-        toggleBtn.setAttribute(
-          'aria-label',
-          isDark ? 'Switch to light healthcare mode' : 'Switch to deep navy dark mode'
-        );
-        toggleBtn.setAttribute('title', isDark ? 'Light mode' : 'Dark navy mode');
-      }
-    }
-
-    apply(activeTheme);
-
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', () => {
-        const next = document.body.classList.contains('theme-dark') ? 'light' : 'dark';
-        apply(next);
-        try {
-          localStorage.setItem(THEME_KEY, next);
-        } catch (_) {
-          // Ignore storage errors
-        }
-      });
-    }
-  }
 
   /* ------------------------------------------------------------------
      Smooth anchor scrolling + IntersectionObserver reveals
@@ -374,7 +331,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
     loadContentDatabase();
     initNavigationAndReveals();
     initScrollMotion();
